@@ -57,7 +57,7 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold text-white tracking-tight truncate">CPL Currency Trainer</h1>
-          <p class="text-[11px] text-slate-400 truncate">Transport Canada TP 12881 • Nav-Weighted</p>
+          <p class="text-[11px] text-slate-400 truncate">TC AIM 2026-1 (TP 14371E) • 50 Qs • 44 Cards • 10 Scenarios</p>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
@@ -67,7 +67,7 @@
         </div>
         <div class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-400/25 flex items-center gap-1.5" title="Mastered Flashcards">
           <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i>
-          <span id="header-mastered" class="font-mono-num text-xs font-semibold text-emerald-300">0/24</span>
+          <span id="header-mastered" class="font-mono-num text-xs font-semibold text-emerald-300">0/44</span>
         </div>
       </div>
     </div>
@@ -418,265 +418,1243 @@
   <script>
     // --- DATA: QUIZ QUESTIONS (Nav-weighted) ---
     const QUIZ_BANK = [
-      {
-        id: 'n1', cat: 'Navigation',
-        q: 'You are flying a true heading of 090° in BC where variation is 16°E, and compass deviation is 2°W. What is your Compass Heading?',
-        opts: ['072°C', '076°C', '104°C', '108°C'],
-        ans: 1,
-        exp: 'TVMDC (East is Least, West is Best): 090°T - 16°E = 074°M. Then 074°M + 2°W = 076°C.',
-        ref: 'TP 12881 • Navigation (Compass & Magnetism)'
-      },
-      {
-        id: 'n2', cat: 'Navigation',
-        q: 'After flying 40 NM of a 100 NM leg, you find yourself 4 NM left of track. Using the 1-in-60 rule, what total heading change brings you direct to destination?',
-        opts: ['6° Right', '10° Right', '4° Right', '10° Left'],
-        ans: 1,
-        exp: 'Track Error = (4 / 40) × 60 = 6°. Closing Angle = (4 / 60) × 60 = 4°. Since you are LEFT of track, turn RIGHT by 6° + 4° = 10°.',
-        ref: 'TP 12881 • Dead Reckoning (1-in-60 Rule)'
-      },
-      {
-        id: 'n3', cat: 'Navigation',
-        q: 'You want to track INBOUND on the 240° radial of a VOR. What OBS setting gives a centered needle with a TO indication?',
-        opts: ['240°', '060°', '150°', '330°'],
-        ans: 1,
-        exp: 'VOR radials always radiate FROM the station. Tracking inbound on the 240° radial means flying the reciprocal magnetic track: 060° TO.',
-        ref: 'TC AIM COM 3.8 • VOR Navigation'
-      },
-      {
-        id: 'n4', cat: 'Navigation',
-        q: 'How does any headwind or tailwind affect your Point of No Return (PNR) distance compared to zero wind?',
-        opts: ['Tailwind increases PNR; headwind decreases PNR', 'Headwind increases PNR; tailwind decreases PNR', 'Any wind along track ALWAYS decreases PNR distance', 'Wind only affects ETP, not PNR'],
-        ans: 2,
-        exp: 'PNR = (E × GS_out × GS_home) / (GS_out + GS_home). Because (V+W)(V-W) = V² - W² < V², any wind component strictly reduces PNR distance.',
-        ref: 'TP 12881 • Navigation Calculations'
-      },
-      {
-        id: 'n5', cat: 'Navigation',
-        q: 'On a VNC (1:500,000), how many nautical miles does 1 inch represent, and how does a Great Circle appear?',
-        opts: ['~6.86 NM/in; nearly a straight line', '~3.43 NM/in; curved toward the equator', '~6.86 NM/in; curved toward the equator', '~8.00 NM/in; nearly a straight line'],
-        ans: 0,
-        exp: 'A VNC (1:500,000) is ~6.86 NM per inch (~8 SM). Because it uses a Lambert Conformal Conic projection, Great Circles appear nearly straight.',
-        ref: 'TP 12881 • Charts & Projections'
-      },
-      {
-        id: 'n6', cat: 'Navigation',
-        q: 'You are flying a magnetic heading of 300° and your fixed-card ADF needle points to 090° relative. What is your Magnetic Bearing TO the NDB?',
-        opts: ['210°M', '030°M', '390°M (030°M)', '120°M'],
-        ans: 1,
-        exp: 'MB = MH + RB = 300° + 090° = 390°. Subtract 360° -> 030°M TO the station.',
-        ref: 'TP 12881 • Radio Navigation (ADF)'
-      },
-      {
-        id: 'n7', cat: 'Navigation',
-        q: 'In Southern Domestic Airspace above 3,000 ft AGL, you are cruising VFR on a magnetic track of 265°M. Which altitude is correct?',
-        opts: ['5,500 ft ASL', '6,500 ft ASL', '6,000 ft ASL', '7,500 ft ASL'],
-        ans: 1,
-        exp: 'Magnetic track 180°–359° requires EVEN thousands + 500 ft (4,500, 6,500, 8,500 ft ASL).',
-        ref: 'TC AIM RAC 2.3 • Cruising Altitudes'
-      },
-      {
-        id: 'n8', cat: 'Navigation',
-        q: 'How many satellites are required for GNSS RAIM Fault Detection and Exclusion (FDE) without baro-aiding?',
-        opts: ['4 satellites', '5 satellites', '6 satellites', '8 satellites'],
-        ans: 2,
-        exp: '4 satellites provide 3D position, 5 provide Fault Detection (FD), and 6 provide Fault Detection & Exclusion (FDE).',
-        ref: 'TC AIM COM 3.16 • GNSS / RAIM'
-      },
-      {
-        id: 'a1', cat: 'Air Law',
-        q: 'Under CAR 602.88, what are the minimum Day VFR and Night VFR fuel reserves for an aeroplane in Canada?',
-        opts: ['30 min Day / 45 min Night', '45 min Day / 60 min Night', '30 min Day / 30 min Night', '45 min Day / 45 min Night'],
-        ans: 0,
-        exp: 'CAR 602.88 requires fuel to reach destination plus 30 minutes at normal cruise for Day VFR, and 45 minutes for Night VFR.',
-        ref: 'CAR 602.88 • Fuel Requirements'
-      },
-      {
-        id: 'a2', cat: 'Air Law',
-        q: 'To carry passengers by day in Canada under CAR 401.05, what 6-month recency requirement must you meet?',
-        opts: ['3 takeoffs and 3 landings', '5 takeoffs and 5 landings', '5 hours PIC in the last 6 months', '1 dual flight review'],
-        ans: 1,
-        exp: 'CAR 401.05 requires 5 takeoffs and 5 landings within the preceding 6 months (at night if carrying passengers at night).',
-        ref: 'CAR 401.05 • Flight Crew Recency'
-      },
-      {
-        id: 'a3', cat: 'Air Law',
-        q: 'What are the VFR weather minima in Class E controlled airspace?',
-        opts: ['1 SM vis, clear of cloud', '2 SM vis, 500 ft V / 2,000 ft H from cloud', '3 SM vis, 500 ft V / 1 mile H from cloud', '5 SM vis, 1,000 ft V / 1 mile H from cloud'],
-        ans: 2,
-        exp: 'Controlled airspace (Class C, D, E) VFR minima: 3 SM visibility, 500 ft vertically and 1 mile horizontally from cloud.',
-        ref: 'CAR 602.114 • Controlled Airspace VFR Minima'
-      },
-      {
-        id: 'a4', cat: 'Air Law',
-        q: 'In an unpressurized aeroplane cruising at 11,500 ft ASL for 45 minutes, who requires supplemental oxygen?',
-        opts: ['No one until 12,500 ft ASL', 'Crew only', 'All flight crew + at least 10% of passengers (min 1)', 'All persons on board'],
-        ans: 2,
-        exp: 'Between 10,000 and 13,000 ft ASL for more than 30 minutes, oxygen is required for all crew and at least 10% of passengers (min 1). Above 13,000 ft ASL, everyone needs it immediately.',
-        ref: 'CAR 605.31 • Oxygen Equipment'
-      },
-      {
-        id: 'm1', cat: 'Meteorology',
-        q: 'Surface temperature is 22°C and dew point is 12°C. What is the approximate height of convective cloud bases?',
-        opts: ['2,500 ft AGL', '4,000 ft AGL', '5,000 ft AGL', '1,000 ft AGL'],
-        ans: 1,
-        exp: 'Convective cloud base ≈ ((T - Td) / 2.5) × 1,000 = (10 / 2.5) × 1,000 = 4,000 ft AGL.',
-        ref: 'TP 12881 • Meteorology (Clouds)'
-      },
-      {
-        id: 'm2', cat: 'Meteorology',
-        q: 'On a Canadian GFA Clouds & Weather chart, what does a DASHED green line enclose?',
-        opts: ['Organized BKN/OVC cloud layers', 'Areas of continuous precipitation', 'Areas of intermittent or showery precipitation', 'Areas of moderate mixed icing'],
-        ans: 2,
-        exp: 'Solid green = continuous precipitation; Dashed green = intermittent or showery precipitation; Scalloped border = organized cloud area.',
-        ref: 'NAV CANADA Aviation Weather Services Guide • GFA'
-      },
-      {
-        id: 'm3', cat: 'Meteorology',
-        q: 'Which icing type forms mainly between 0°C and -10°C from large supercooled droplets and flows back before freezing?',
-        opts: ['Rime ice', 'Clear (Glaze) ice', 'Hoar frost', 'Sublimation ice'],
-        ans: 1,
-        exp: 'Clear (Glaze) ice forms from large supercooled droplets (0°C to -10°C, cumuliform clouds or freezing rain), creating heavy, glossy ice that distorts airfoil shape.',
-        ref: 'TC AIM MET • Aircraft Icing'
-      },
-      {
-        id: 'm4', cat: 'Meteorology',
-        q: 'Which fog type commonly affects the BC coast, persists day and night, and requires a wind shift or stronger wind to clear?',
-        opts: ['Radiation fog', 'Advection fog', 'Steam fog', 'Upslope fog'],
-        ans: 1,
-        exp: 'Advection fog forms when warm, moist air moves over a cooler surface (like cold coastal water). Unlike radiation fog, solar heating alone rarely clears it.',
-        ref: 'TP 12881 • Meteorology (Fog)'
-      },
-      {
-        id: 'g1', cat: 'General Knowledge',
-        q: 'As aircraft weight DECREASES during flight, what happens to Maneuvering Speed (Va)?',
-        opts: ['Va increases', 'Va stays constant', 'Va decreases', 'Va only changes with altitude'],
-        ans: 2,
-        exp: 'Va decreases as weight decreases (Va_new = Va_max × √(W_actual / W_max)) because a lighter aeroplane stalls at a lower speed before exceeding limit load factor.',
-        ref: 'TP 12881 • Aerodynamics'
-      },
-      {
-        id: 'g2', cat: 'General Knowledge',
-        q: 'In a level, coordinated 60° banked turn, what is the load factor and how much does stall speed increase?',
-        opts: ['1.5 G; +22%', '2.0 G; +41%', '2.0 G; +100%', '1.41 G; +41%'],
-        ans: 1,
-        exp: 'Load factor = 1 / cos(60°) = 2.0 G. Stall speed increases by √2 ≈ 1.414 (+41%).',
-        ref: 'TP 12881 • Theory of Flight'
-      },
-      {
-        id: 'g3', cat: 'General Knowledge',
-        q: 'If your static port becomes completely blocked in flight and you CLIMB, what does your Airspeed Indicator read?',
-        opts: ['Reads higher than actual airspeed', 'Reads lower than actual airspeed', 'Freezes at the current airspeed', 'Drops to zero'],
-        ans: 1,
-        exp: 'Blocked static port traps higher sea-level static pressure inside the case. Climbing lowers pitot pressure while trapped static stays high -> ASI reads artificially LOW.',
-        ref: 'TP 12881 • Flight Instruments'
-      },
-      {
-        id: 'g4', cat: 'General Knowledge',
-        q: 'During a night go-around in poor visibility, rapid forward acceleration creates a false sensation of:',
-        opts: ['Pitching nose down', 'Pitching nose up (Somatogravic illusion)', 'Banking left', 'Descending rapidly'],
-        ans: 1,
-        exp: 'Rapid acceleration tilts the otolith organs backward, mimicking a steep nose-up attitude (Somatogravic illusion). Trust the attitude indicator so you do not push the nose into terrain.',
-        ref: 'TC AIM AIR 3.1 • Spatial Disorientation'
-      }
-    ];
+  {
+    "id": "n1",
+    "cat": "Navigation",
+    "q": "You are flying a true heading of 090° in BC where variation is 16°E, and compass deviation is 2°W. What is your Compass Heading?",
+    "opts": [
+      "072°C",
+      "076°C",
+      "104°C",
+      "108°C"
+    ],
+    "ans": 1,
+    "exp": "TVMDC (East is Least, West is Best): 090°T - 16°E = 074°M. Then 074°M + 2°W = 076°C.",
+    "ref": "TP 12881 • Navigation (Compass & Magnetism)"
+  },
+  {
+    "id": "n2",
+    "cat": "Navigation",
+    "q": "After flying 40 NM of a 100 NM leg, you find yourself 4 NM left of track. Using the 1-in-60 rule, what total heading change brings you direct to destination?",
+    "opts": [
+      "6° Right",
+      "10° Right",
+      "4° Right",
+      "10° Left"
+    ],
+    "ans": 1,
+    "exp": "Track Error = (4 / 40) × 60 = 6°. Closing Angle = (4 / 60) × 60 = 4°. Left of track → turn RIGHT 6° + 4° = 10°.",
+    "ref": "TP 12881 • Dead Reckoning (1-in-60 Rule)"
+  },
+  {
+    "id": "n3",
+    "cat": "Navigation",
+    "q": "You want to track INBOUND on the 240° radial of a VOR. What OBS setting gives a centered needle with a TO indication?",
+    "opts": [
+      "240°",
+      "060°",
+      "150°",
+      "330°"
+    ],
+    "ans": 1,
+    "exp": "VOR radials radiate FROM the station. Tracking inbound on the 240° radial means flying the reciprocal magnetic track: 060° TO.",
+    "ref": "TC AIM COM 4.9 • VOR Navigation"
+  },
+  {
+    "id": "n4",
+    "cat": "Navigation",
+    "q": "How does any headwind or tailwind affect your Point of No Return (PNR) distance compared to zero wind?",
+    "opts": [
+      "Tailwind increases PNR; headwind decreases PNR",
+      "Headwind increases PNR; tailwind decreases PNR",
+      "Any wind along track ALWAYS decreases PNR distance",
+      "Wind only affects ETP, not PNR"
+    ],
+    "ans": 2,
+    "exp": "PNR = (E × GS_out × GS_home) / (GS_out + GS_home). Because (V+W)(V-W) = V² - W² < V², any wind component strictly reduces PNR distance.",
+    "ref": "TP 12881 • Navigation Calculations"
+  },
+  {
+    "id": "n5",
+    "cat": "Navigation",
+    "q": "On a VNC (1:500,000), how many nautical miles does 1 inch represent, and how does a Great Circle appear?",
+    "opts": [
+      "~6.86 NM/in; nearly a straight line",
+      "~3.43 NM/in; curved toward the equator",
+      "~6.86 NM/in; curved toward the equator",
+      "~8.00 NM/in; nearly a straight line"
+    ],
+    "ans": 0,
+    "exp": "A VNC (1:500,000) is ~6.86 NM per inch (~8 SM). On a Lambert Conformal Conic projection, Great Circles appear nearly straight.",
+    "ref": "TP 12881 • Charts & Projections"
+  },
+  {
+    "id": "n6",
+    "cat": "Navigation",
+    "q": "You are flying a magnetic heading of 300° and your fixed-card ADF needle points to 090° relative. What is your Magnetic Bearing TO the NDB?",
+    "opts": [
+      "210°M",
+      "030°M",
+      "120°M",
+      "270°M"
+    ],
+    "ans": 1,
+    "exp": "MB = MH + RB = 300° + 090° = 390°. Subtract 360° → 030°M TO the station.",
+    "ref": "TC AIM COM 4.6 • Radio Navigation (NDB/ADF)"
+  },
+  {
+    "id": "n7",
+    "cat": "Navigation",
+    "q": "In Southern Domestic Airspace above 3,000 ft AGL, you are cruising VFR on a magnetic track of 265°M. Which altitude is correct?",
+    "opts": [
+      "5,500 ft ASL",
+      "6,500 ft ASL",
+      "6,000 ft ASL",
+      "7,500 ft ASL"
+    ],
+    "ans": 1,
+    "exp": "Magnetic track 180°–359° requires EVEN thousands + 500 ft (4,500, 6,500, 8,500 ft ASL).",
+    "ref": "TC AIM RAC 2.3.1 • Cruising Altitudes"
+  },
+  {
+    "id": "n8",
+    "cat": "Navigation",
+    "q": "How many satellites are required for GNSS RAIM Fault Detection and Exclusion (FDE) without baro-aiding?",
+    "opts": [
+      "4 satellites",
+      "5 satellites",
+      "6 satellites",
+      "8 satellites"
+    ],
+    "ans": 2,
+    "exp": "4 satellites provide 3D position, 5 provide Fault Detection (FD), and 6 provide Fault Detection & Exclusion (FDE).",
+    "ref": "TC AIM COM 5.8 • GNSS / RAIM"
+  },
+  {
+    "id": "n9",
+    "cat": "Navigation",
+    "q": "In the Northern Hemisphere, if you accelerate while flying on an East (090°) heading, what does a magnetic compass erroneously indicate?",
+    "opts": [
+      "A turn toward South",
+      "A turn toward North (ANDS)",
+      "No error on East/West headings",
+      "A lag behind the turn"
+    ],
+    "ans": 1,
+    "exp": "ANDS: Accelerate North, Decelerate South on East/West headings in the Northern Hemisphere.",
+    "ref": "TP 12881 • Magnetic Compass Errors"
+  },
+  {
+    "id": "n10",
+    "cat": "Navigation",
+    "q": "What is the full-scale CDI deflection of a VOR compared to an ILS Localizer?",
+    "opts": [
+      "VOR 10° vs. Localizer ~2.5°",
+      "VOR 5° vs. Localizer 1°",
+      "VOR 2° vs. Localizer 0.5°",
+      "Both are 10° full scale"
+    ],
+    "ans": 0,
+    "exp": "A VOR CDI is 10° full scale (2° per dot), whereas an ILS Localizer is ~2.5° full scale (~4× more sensitive).",
+    "ref": "TC AIM COM 4.9 • COM 4.10.1"
+  },
+  {
+    "id": "n11",
+    "cat": "Navigation",
+    "q": "You fly from an area of high barometric pressure (30.22 inHg) to low pressure (29.72 inHg) without resetting your altimeter. How is your TRUE altitude affected?",
+    "opts": [
+      "~500 ft higher than indicated",
+      "~500 ft lower than indicated",
+      "~50 ft lower than indicated",
+      "Unchanged unless temperature also drops"
+    ],
+    "ans": 1,
+    "exp": "\"High to Low, Look Out Below.\" 1 inHg ≈ 1,000 ft, so a 0.50 inHg drop places your true altitude ~500 ft LOWER than indicated.",
+    "ref": "TC AIM AIR 1.5.2 • Altimetry Pressure Error"
+  },
+  {
+    "id": "n12",
+    "cat": "Navigation",
+    "q": "In Northern Domestic Airspace, VFR cruising altitudes above 3,000 ft AGL are based on:",
+    "opts": [
+      "Magnetic track",
+      "True track",
+      "Compass heading",
+      "Grid heading only"
+    ],
+    "ans": 1,
+    "exp": "Northern Domestic Airspace uses TRUE track because magnetic compasses are unreliable near the magnetic pole; Southern Domestic Airspace uses magnetic track.",
+    "ref": "TC AIM RAC 2.3.1 • Cruising Altitudes"
+  },
+  {
+    "id": "n13",
+    "cat": "Navigation",
+    "q": "Does the amount of fuel on board change your Equal Time Point (ETP / Critical Point) distance?",
+    "opts": [
+      "Yes, more fuel moves ETP closer to destination",
+      "Yes, less fuel moves ETP closer to departure",
+      "No — ETP depends only on total distance and groundspeeds",
+      "Only when flying with a tailwind"
+    ],
+    "ans": 2,
+    "exp": "ETP = (Total Distance × GS_home) / (GS_out + GS_home). Fuel on board does not enter the ETP formula (unlike PNR).",
+    "ref": "TP 12881 • Navigation Calculations"
+  },
+  {
+    "id": "n14",
+    "cat": "Navigation",
+    "q": "What is the standard GPS CDI full-scale sensitivity in Enroute, Terminal, and Approach modes?",
+    "opts": [
+      "10 NM / 2 NM / 0.5 NM",
+      "5 NM (or 2 NM) / 1 NM / 0.3 NM",
+      "2 NM / 0.5 NM / 0.1 NM",
+      "5 NM / 2 NM / 1 NM"
+    ],
+    "ans": 1,
+    "exp": "Standard TSO-C129/C145/C146 GNSS CDI full-scale deflection: Enroute 5 NM (or 2 NM), Terminal 1 NM, Approach 0.3 NM.",
+    "ref": "TC AIM COM 5.8 • GNSS Navigation"
+  },
+  {
+    "id": "a1",
+    "cat": "Air Law",
+    "q": "Under CAR 602.88, what are the minimum Day VFR and Night VFR fuel reserves for an aeroplane in Canada?",
+    "opts": [
+      "30 min Day / 45 min Night",
+      "45 min Day / 60 min Night",
+      "30 min Day / 30 min Night",
+      "45 min Day / 45 min Night"
+    ],
+    "ans": 0,
+    "exp": "CAR 602.88 requires fuel to reach destination plus 30 minutes at normal cruise for Day VFR, and 45 minutes for Night VFR.",
+    "ref": "CAR 602.88 • Fuel Requirements"
+  },
+  {
+    "id": "a2",
+    "cat": "Air Law",
+    "q": "To carry passengers by day in Canada under CAR 401.05, what 6-month recency requirement must you meet?",
+    "opts": [
+      "3 takeoffs and 3 landings",
+      "5 takeoffs and 5 landings",
+      "5 hours PIC in the last 6 months",
+      "1 dual flight review"
+    ],
+    "ans": 1,
+    "exp": "CAR 401.05 requires 5 takeoffs and 5 landings within the preceding 6 months (at night if carrying passengers at night).",
+    "ref": "TC AIM LRA 1.12 • CAR 401.05"
+  },
+  {
+    "id": "a3",
+    "cat": "Air Law",
+    "q": "What are the VFR weather minima in Class E controlled airspace?",
+    "opts": [
+      "1 SM vis, clear of cloud",
+      "2 SM vis, 500 ft V / 2,000 ft H from cloud",
+      "3 SM vis, 500 ft V / 1 mile H from cloud",
+      "5 SM vis, 1,000 ft V / 1 mile H from cloud"
+    ],
+    "ans": 2,
+    "exp": "Controlled airspace (Class C, D, E) VFR minima: 3 SM visibility, 500 ft vertically and 1 mile horizontally from cloud.",
+    "ref": "CAR 602.114 • Controlled Airspace VFR Minima"
+  },
+  {
+    "id": "a4",
+    "cat": "Air Law",
+    "q": "In an unpressurized aeroplane cruising at 11,500 ft ASL for 45 minutes, who requires supplemental oxygen?",
+    "opts": [
+      "No one until 12,500 ft ASL",
+      "Crew only",
+      "All flight crew + at least 10% of passengers (min 1)",
+      "All persons on board"
+    ],
+    "ans": 2,
+    "exp": "Between 10,000 and 13,000 ft ASL for >30 minutes, oxygen is required for all crew and ≥10% of passengers (min 1). Above 13,000 ft ASL, everyone needs it immediately.",
+    "ref": "CAR 605.31 • Oxygen Equipment"
+  },
+  {
+    "id": "a5",
+    "cat": "Air Law",
+    "q": "What is the minimum altitude pilots must maintain over wildlife refuges, bird sanctuaries, or herds of wildlife depicted on charts?",
+    "opts": [
+      "500 ft AGL",
+      "1,000 ft AGL",
+      "2,000 ft AGL",
+      "3,000 ft AGL"
+    ],
+    "ans": 2,
+    "exp": "TC AIM RAC specifies pilots must not fly below 2,000 ft AGL in the vicinity of herds of wildlife or above wildlife refuges/bird sanctuaries.",
+    "ref": "TC AIM RAC • 2026–2027 Self-Paced Study Program"
+  },
+  {
+    "id": "a6",
+    "cat": "Air Law",
+    "q": "What is a 14-day Trigger NOTAM under Canadian Aeronautical Information procedures?",
+    "opts": [
+      "An emergency runway closure lasting 14 days",
+      "A temporary 14-day notice alerting pilots that a permanent AIRAC amendment or AIP Supplement has taken effect",
+      "A NOTAM that triggers automatic SAR after 14 minutes",
+      "A weather NOTAM for volcanic ash"
+    ],
+    "ans": 1,
+    "exp": "A Trigger NOTAM (valid 14 days) notifies pilots that a permanent AIRAC publication change or AIP Supplement is now active—always check the referenced publication.",
+    "ref": "TC AIM GEN 1.1.5 • AC 602-011 • AIC 009/2026"
+  },
+  {
+    "id": "a7",
+    "cat": "Air Law",
+    "q": "When is an ELT (406 MHz) test permitted in Canada, and for how long?",
+    "opts": [
+      "Anytime for up to 15 seconds",
+      "First 5 minutes of any UTC hour, max 5 seconds",
+      "Last 5 minutes of any UTC hour, max 10 seconds",
+      "Only inside a shielded hangar"
+    ],
+    "ans": 1,
+    "exp": "Test ELTs ONLY during the first 5 minutes of any UTC hour, for no more than 5 seconds.",
+    "ref": "TC AIM SAR 3.4 • SAR 3.9"
+  },
+  {
+    "id": "a8",
+    "cat": "Air Law",
+    "q": "Which transponder squawk code indicates two-way radio communication failure?",
+    "opts": [
+      "7500",
+      "7600",
+      "7700",
+      "1200"
+    ],
+    "ans": 1,
+    "exp": "7700 = Emergency, 7600 = Comm Failure, 7500 = Unlawful Interference (Hijack), 1200 = VFR ≤12,500 ft ASL.",
+    "ref": "TC AIM COM 8.6–8.8 • Transponder Operation"
+  },
+  {
+    "id": "a9",
+    "cat": "Air Law",
+    "q": "How do you activate a Type K (variable-intensity) ARCAL runway lighting system at HIGH intensity?",
+    "opts": [
+      "3 clicks within 5 seconds",
+      "5 clicks within 5 seconds",
+      "7 clicks within 5 seconds",
+      "Hold PTT for 5 seconds"
+    ],
+    "ans": 2,
+    "exp": "Type K ARCAL: 7 clicks within 5 sec = HIGH (initial activation), 5 clicks = MEDIUM, 3 clicks = LOW. Lights stay on for 15 minutes.",
+    "ref": "TC AIM AGA 7.14 • ARCAL"
+  },
+  {
+    "id": "a10",
+    "cat": "Air Law",
+    "q": "When a runway threshold is temporarily displaced for a short period, how is it marked in Canada?",
+    "opts": [
+      "Permanent white threshold bars must be repainted immediately",
+      "Flags, cones, or wing bar lights, with details published via NOTAM or voice advisory",
+      "A single yellow X at the runway midpoint",
+      "Red flashing beacons only"
+    ],
+    "ans": 1,
+    "exp": "Temporary displaced thresholds use flags, cones, or wing bar lights, and a NOTAM/voice advisory states the markers, duration, closed length, and remaining usable runway.",
+    "ref": "TC AIM AGA • 2026–2027 Self-Paced Study Program"
+  },
+  {
+    "id": "a11",
+    "cat": "Air Law",
+    "q": "What does PPR mean in the Canada Flight Supplement (CFS), and which aerodromes always require it for civilian aircraft?",
+    "opts": [
+      "Pilot Procedure Required; all Class C airports",
+      "Prior Permission Required; private aerodromes (usually) and ALL military aerodromes",
+      "Precision Approach Radar; international airports",
+      "Priority Pushback Request; uncontrolled fields"
+    ],
+    "ans": 1,
+    "exp": "PPR = Prior Permission Required from the aerodrome operator. Common at private fields and mandatory for civilian aircraft at ALL military aerodromes.",
+    "ref": "TC AIM AGA / CFS • 2026–2027 Self-Paced Study Program"
+  },
+  {
+    "id": "a12",
+    "cat": "Air Law",
+    "q": "Which of the following is a mandatory call when arriving at an uncontrolled aerodrome with a Mandatory Frequency (MF)?",
+    "opts": [
+      "Only when turning final",
+      "Before entering (≥5 min prior if possible), joining circuit, downwind (if applicable), final, and clear of runway",
+      "Only if other traffic is heard on frequency",
+      "10 NM out and on base leg only"
+    ],
+    "ans": 1,
+    "exp": "CAR 602.97 / TC AIM RAC 4.5.4–4.5.6 require all five calls: ≥5 min prior to entering, joining circuit, downwind (if applicable), final, and clear of runway.",
+    "ref": "TC AIM RAC 4.5.4–4.5.6 • CAR 602.97"
+  },
+  {
+    "id": "a13",
+    "cat": "Air Law",
+    "q": "Under CAR 602.115, what are the Class G (uncontrolled) DAY VFR weather minima for an aeroplane below 1,000 ft AGL?",
+    "opts": [
+      "1 SM vis, clear of cloud",
+      "2 SM vis, clear of cloud",
+      "3 SM vis, 500 ft V / 1 mi H from cloud",
+      "2 SM vis, 500 ft V / 2,000 ft H from cloud"
+    ],
+    "ans": 1,
+    "exp": "Class G Day below 1,000 ft AGL: Aeroplanes require 2 SM visibility and clear of cloud (1 SM for helicopters).",
+    "ref": "CAR 602.115 • Uncontrolled Airspace VFR"
+  },
+  {
+    "id": "a14",
+    "cat": "Air Law",
+    "q": "Under CAR 602.03, what is the minimum bottle-to-throttle alcohol abstinence period for flight crew in Canada?",
+    "opts": [
+      "8 hours",
+      "12 hours",
+      "24 hours",
+      "6 hours"
+    ],
+    "ans": 1,
+    "exp": "Canada enforces a strict 12-hour bottle-to-throttle rule under CAR 602.03 (and no crew member may act while under the influence).",
+    "ref": "CAR 602.03 • Alcohol or Drugs"
+  },
+  {
+    "id": "m1",
+    "cat": "Meteorology",
+    "q": "Surface temperature is 22°C and dew point is 12°C. What is the approximate height of convective cloud bases?",
+    "opts": [
+      "2,500 ft AGL",
+      "4,000 ft AGL",
+      "5,000 ft AGL",
+      "1,000 ft AGL"
+    ],
+    "ans": 1,
+    "exp": "Convective cloud base ≈ ((T - Td) / 2.5) × 1,000 = (10 / 2.5) × 1,000 = 4,000 ft AGL.",
+    "ref": "TP 12881 • Meteorology (Clouds)"
+  },
+  {
+    "id": "m2",
+    "cat": "Meteorology",
+    "q": "On a Canadian GFA Clouds & Weather chart, what does a DASHED green line enclose?",
+    "opts": [
+      "Organized BKN/OVC cloud layers",
+      "Areas of continuous precipitation",
+      "Areas of intermittent or showery precipitation",
+      "Areas of moderate mixed icing"
+    ],
+    "ans": 2,
+    "exp": "Solid green = continuous precipitation; Dashed green = intermittent or showery precipitation; Scalloped border = organized cloud area.",
+    "ref": "TC AIM MET 1.3.6 • NAV CANADA AWSG"
+  },
+  {
+    "id": "m3",
+    "cat": "Meteorology",
+    "q": "Which icing type forms mainly between 0°C and -10°C from large supercooled droplets and flows back before freezing?",
+    "opts": [
+      "Rime ice",
+      "Clear (Glaze) ice",
+      "Hoar frost",
+      "Sublimation ice"
+    ],
+    "ans": 1,
+    "exp": "Clear (Glaze) ice forms from large supercooled droplets (0°C to -10°C, cumuliform clouds or freezing rain), creating heavy, glossy ice that distorts airfoil shape.",
+    "ref": "TC AIM MET 2.4 • Airframe Icing"
+  },
+  {
+    "id": "m4",
+    "cat": "Meteorology",
+    "q": "Which fog type commonly affects the BC coast, persists day and night, and requires a wind shift or stronger wind to clear?",
+    "opts": [
+      "Radiation fog",
+      "Advection fog",
+      "Steam fog",
+      "Upslope fog"
+    ],
+    "ans": 1,
+    "exp": "Advection fog forms when warm, moist air moves over a cooler surface (like cold coastal water). Unlike radiation fog, solar heating alone rarely clears it.",
+    "ref": "TP 12881 • Meteorology (Fog)"
+  },
+  {
+    "id": "m5",
+    "cat": "Meteorology",
+    "q": "How are Canadian Graphical Area Forecasts (GFAs) amended when unexpected hazardous weather develops?",
+    "opts": [
+      "A brand-new GFA chart is reissued immediately",
+      "GFAs are NOT amended directly; AIRMETs and SIGMETs automatically amend the corresponding GFA",
+      "Only via METAR remarks",
+      "By NOTAM"
+    ],
+    "ans": 1,
+    "exp": "GFAs are issued 4 times daily and are not directly reissued; AIRMETs and SIGMETs automatically amend the corresponding GFA.",
+    "ref": "TC AIM MET 1.3.6 • GFA & AIRMET"
+  },
+  {
+    "id": "m6",
+    "cat": "Meteorology",
+    "q": "What is the standard maximum validity period of a Canadian SIGMET (excluding Volcanic Ash and Tropical Cyclones) and an AIRMET?",
+    "opts": [
+      "2 hours",
+      "4 hours",
+      "6 hours",
+      "12 hours"
+    ],
+    "ans": 1,
+    "exp": "Both standard SIGMETs and AIRMETs are valid for up to 4 hours (Volcanic Ash and Tropical Cyclone SIGMETs up to 6 hours).",
+    "ref": "TC AIM MET 1.3.6 • MANAIR"
+  },
+  {
+    "id": "m7",
+    "cat": "Meteorology",
+    "q": "What does the GFA Comments Box 'IFR Outlook' cover?",
+    "opts": [
+      "The first 6 hours of the GFA",
+      "A general 12-hour outlook AFTER the T+12 panel (valid T+12 to T+24)",
+      "Only aerodromes with an ILS",
+      "Upper-level jet stream turbulence"
+    ],
+    "ans": 1,
+    "exp": "The Comments Box provides an IFR/MVFR/VFR outlook covering the 12-hour period immediately following the T+12 chart.",
+    "ref": "TC AIM MET 4.9 • GFA Comments Box"
+  },
+  {
+    "id": "m8",
+    "cat": "Meteorology",
+    "q": "In a Canadian Upper-Level Wind Forecast (FD/FB), how do you decode the group '731960' at FL340?",
+    "opts": [
+      "073°T at 19 kt, -60°C",
+      "230°T at 119 kt, -60°C",
+      "230°M at 19 kt, +60°C",
+      "319°T at 70 kt, -60°C"
+    ],
+    "ans": 1,
+    "exp": "When direction >36, subtract 50 from direction (73 - 50 = 23 → 230°T) and add 100 to speed (19 + 100 = 119 kt). Above 24,000 ft, all temps are negative (-60°C).",
+    "ref": "TC AIM MET 1.3.7 • Upper-Level Winds (FD/FB)"
+  },
+  {
+    "id": "m9",
+    "cat": "Meteorology",
+    "q": "In a TAF, what does 'TEMPO 1418 2SM -SHRA BKN012' mean?",
+    "opts": [
+      "Continuous light rain showers for the entire 4 hours",
+      "Temporary fluctuations lasting less than 1 hour at a time (and less than half the period)",
+      "A gradual permanent drop to 2 SM by 1800Z",
+      "A 30% chance of thunderstorms"
+    ],
+    "ans": 1,
+    "exp": "TEMPO indicates temporary fluctuations lasting less than 1 hour at a time and in total less than half the forecast period.",
+    "ref": "TC AIM MET 1.3.3 • MANAIR Ch. 2"
+  },
+  {
+    "id": "m10",
+    "cat": "Meteorology",
+    "q": "Which cloud layers constitute an official 'ceiling' in a Canadian METAR or TAF?",
+    "opts": [
+      "Any FEW, SCT, BKN, or OVC layer",
+      "Lowest BKN, OVC, or VV (Vertical Visibility) layer",
+      "Only OVC (8 oktas)",
+      "SCT or greater below 5,000 ft AGL"
+    ],
+    "ans": 1,
+    "exp": "A ceiling is the height AGL of the lowest Broken (BKN, 5–7 oktas), Overcast (OVC, 8 oktas), or Vertical Visibility (VV) layer.",
+    "ref": "TC AIM MET 8.2 • METAR/TAF"
+  },
+  {
+    "id": "m11",
+    "cat": "Meteorology",
+    "q": "On an FD upper-wind forecast, what does the code '9900' mean?",
+    "opts": [
+      "Wind calm (0 kt exact)",
+      "Light and variable wind (less than 5 knots)",
+      "Wind 99 knots from 360°",
+      "Data missing"
+    ],
+    "ans": 1,
+    "exp": "9900 indicates light and variable winds of less than 5 knots.",
+    "ref": "TC AIM MET 1.3.7 • Upper-Level Winds"
+  },
+  {
+    "id": "m12",
+    "cat": "Meteorology",
+    "q": "In TC AIM MET 2.4, how is 'Moderate' airframe icing defined?",
+    "opts": [
+      "Ice becomes perceptible; no de-icing needed",
+      "Rate of accumulation makes even short encounters potentially hazardous; de-icing/anti-icing or diversion is necessary",
+      "De-icing equipment fails to reduce or control the hazard",
+      "Only occurs in freezing rain"
+    ],
+    "ans": 1,
+    "exp": "Moderate icing makes even short encounters potentially hazardous and requires use of de-icing/anti-icing equipment or diversion.",
+    "ref": "TC AIM MET 2.4 • Airframe Icing"
+  },
+  {
+    "id": "g1",
+    "cat": "General Knowledge",
+    "q": "As aircraft weight DECREASES during flight, what happens to Maneuvering Speed (Va)?",
+    "opts": [
+      "Va increases",
+      "Va stays constant",
+      "Va decreases",
+      "Va only changes with altitude"
+    ],
+    "ans": 2,
+    "exp": "Va decreases as weight decreases (Va_new = Va_max × √(W_actual / W_max)) because a lighter aeroplane stalls at a lower speed before exceeding limit load factor.",
+    "ref": "TP 12881 • Aerodynamics"
+  },
+  {
+    "id": "g2",
+    "cat": "General Knowledge",
+    "q": "In a level, coordinated 60° banked turn, what is the load factor and how much does stall speed increase?",
+    "opts": [
+      "1.5 G; +22%",
+      "2.0 G; +41%",
+      "2.0 G; +100%",
+      "1.41 G; +41%"
+    ],
+    "ans": 1,
+    "exp": "Load factor = 1 / cos(60°) = 2.0 G. Stall speed increases by √2 ≈ 1.414 (+41%).",
+    "ref": "TP 12881 • Theory of Flight"
+  },
+  {
+    "id": "g3",
+    "cat": "General Knowledge",
+    "q": "If your static port becomes completely blocked in flight and you CLIMB, what does your Airspeed Indicator read?",
+    "opts": [
+      "Reads higher than actual airspeed",
+      "Reads lower than actual airspeed",
+      "Freezes at the current airspeed",
+      "Drops to zero"
+    ],
+    "ans": 1,
+    "exp": "Blocked static port traps higher static pressure inside the case. Climbing lowers pitot pressure while trapped static stays high → ASI reads artificially LOW.",
+    "ref": "TP 12881 • Flight Instruments"
+  },
+  {
+    "id": "g4",
+    "cat": "General Knowledge",
+    "q": "During a night go-around in poor visibility, rapid forward acceleration creates a false sensation of:",
+    "opts": [
+      "Pitching nose down",
+      "Pitching nose up (Somatogravic illusion)",
+      "Banking left",
+      "Descending rapidly"
+    ],
+    "ans": 1,
+    "exp": "Rapid acceleration tilts the otolith organs backward, mimicking a steep nose-up attitude (Somatogravic illusion). Trust the attitude indicator so you do not push the nose into terrain.",
+    "ref": "TC AIM AIR 3.1 • Spatial Disorientation"
+  },
+  {
+    "id": "g5",
+    "cat": "General Knowledge",
+    "q": "According to TC AIM AIR 2.3, when do most carburetor-icing-related engine failures occur?",
+    "opts": [
+      "Only below 0°C in visible rain",
+      "During low-power / descent operations in humid air (even at warm OATs up to +30°C)",
+      "Only at full takeoff power",
+      "Only in fuel-injected engines"
+    ],
+    "ans": 1,
+    "exp": "Venturi pressure drop and fuel vaporization cool the carb by 20–30°C; low power settings (partially closed throttle) create the greatest ice buildup risk.",
+    "ref": "TC AIM AIR 2.3 • Carburetor Icing"
+  },
+  {
+    "id": "g6",
+    "cat": "General Knowledge",
+    "q": "On a winter runway, what does a LOW Canadian Runway Friction Index (CRFI) reading (e.g., 0.18) indicate?",
+    "opts": [
+      "Excellent braking action and higher crosswind limit",
+      "Poor braking action, longer landing distance, and a much lower safe crosswind limit",
+      "Standing water on a warm runway",
+      "Runway is closed automatically"
+    ],
+    "ans": 1,
+    "exp": "Lower CRFI = poorer friction (dry ≈ 0.80; icy <0.20), requiring longer landing distances and sharply lower crosswind limits.",
+    "ref": "TC AIM AGA 1.1.3 • CRFI"
+  },
+  {
+    "id": "g7",
+    "cat": "General Knowledge",
+    "q": "How does an Aft CG (near the rear limit) affect stall speed, cruise speed, and longitudinal stability compared to a Forward CG?",
+    "opts": [
+      "Higher stall speed, slower cruise, more stable",
+      "Lower stall speed, faster cruise, less stable, harder spin recovery",
+      "Lower stall speed, slower cruise, more stable",
+      "No effect on stability"
+    ],
+    "ans": 1,
+    "exp": "Aft CG requires less tail-down force → lower stall speed and slightly faster cruise, but reduced longitudinal stability and much harder stall/spin recovery.",
+    "ref": "TC AIM RAC 3.5 • Weight & Balance"
+  },
+  {
+    "id": "g8",
+    "cat": "General Knowledge",
+    "q": "In a constant-speed propeller aircraft, what is the correct sequence for INCREASING power?",
+    "opts": [
+      "Throttle → Prop → Mixture",
+      "Mixture → Prop → Throttle",
+      "Prop → Throttle → Mixture",
+      "Mixture → Throttle → Prop"
+    ],
+    "ans": 1,
+    "exp": "Power UP: Mixture → Prop → Throttle. Power DOWN: Throttle → Prop → Mixture. Avoid high Manifold Pressure with low RPM (detonation risk).",
+    "ref": "TP 12881 • Aircraft Systems"
+  },
+  {
+    "id": "g9",
+    "cat": "General Knowledge",
+    "q": "How do Vx (Best Angle of Climb) and Vy (Best Rate of Climb) change as altitude increases?",
+    "opts": [
+      "Both decrease until they meet",
+      "Vx increases slightly and Vy decreases until they meet at the Absolute Ceiling",
+      "Vx decreases and Vy increases",
+      "Both stay constant in IAS"
+    ],
+    "ans": 1,
+    "exp": "With altitude, Vx increases slightly and Vy decreases until they converge at the aircraft's Absolute Ceiling (0 fpm climb).",
+    "ref": "TP 12881 • Performance"
+  },
+  {
+    "id": "g10",
+    "cat": "General Knowledge",
+    "q": "What is the key difference between Detonation and Pre-ignition in a piston engine?",
+    "opts": [
+      "Detonation occurs AFTER normal spark; Pre-ignition occurs BEFORE normal spark from a hot spot",
+      "Pre-ignition occurs AFTER normal spark; Detonation occurs BEFORE",
+      "Both are caused solely by rich mixtures",
+      "Neither causes high CHT"
+    ],
+    "ans": 0,
+    "exp": "Detonation is explosive combustion of the unburned mixture AFTER normal spark; Pre-ignition is premature ignition BEFORE the spark due to a glowing carbon deposit or overheated plug.",
+    "ref": "TP 12881 • Powerplants"
+  }
+];
 
     // --- DATA: FLASHCARDS ---
     const FLASHCARDS = [
-      { id: 'f1', cat: 'Navigation', front: 'TVMDC Rule & Sign Convention', back: 'True → Variation → Magnetic → Deviation → Compass. Going True to Compass: East is Least (-), West is Best (+). Reverse signs going Compass to True.', ref: 'TP 12881 Nav' },
-      { id: 'f2', cat: 'Navigation', front: 'Northern Hemisphere Compass Errors (ANDS & UNOS)', back: 'ANDS: Accelerate North, Decelerate South (on E/W headings). UNOS: Undershoot North, Overshoot South (when turning onto N or S).', ref: 'TP 12881 Nav' },
-      { id: 'f3', cat: 'Navigation', front: '1-in-60 Rule (Track Error + Closing Angle)', back: 'TE = (Dist Off / Dist Gone) × 60. CA = (Dist Off / Dist Rem) × 60. Total heading correction to go direct = TE + CA.', ref: 'TP 12881 Nav' },
-      { id: 'f4', cat: 'Navigation', front: 'PNR (Point of No Return) Formula', back: 'PNR Dist = (Safe Endurance × GS_out × GS_home) / (GS_out + GS_home). Wind ALWAYS reduces PNR distance.', ref: 'TP 12881 Nav' },
-      { id: 'f5', cat: 'Navigation', front: 'ETP (Equal Time / Critical Point) Formula', back: 'ETP Dist = (Total Distance × GS_home) / (GS_out + GS_home). Independent of fuel on board.', ref: 'TP 12881 Nav' },
-      { id: 'f6', cat: 'Navigation', front: 'CDI Full-Scale Sensitivity: VOR vs. LOC vs. GPS', back: 'VOR: 10° (2°/dot). Localizer: ~2.5° (~4x more sensitive). GPS: Enroute 5 NM (or 2 NM), Terminal 1 NM, Approach 0.3 NM.', ref: 'TC AIM COM' },
-      { id: 'f7', cat: 'Navigation', front: 'Altimetry Errors: Pressure & Temperature', back: '"High to Low, Look Out Below" and "Hot to Cold, Look Out Below" — True altitude is LOWER than indicated. 1 inHg ≈ 1,000 ft; 1 hPa ≈ 30 ft.', ref: 'TC AIM AIR 1.5' },
-      { id: 'f8', cat: 'Navigation', front: 'VFR Flight Plan / Itinerary Mandate', back: 'Required beyond 25 NM from departure aerodrome. Close within 1 hour of ETA (or specified SAR time) to prevent overdue SAR action.', ref: 'CAR 602.73' },
-      { id: 'f9', cat: 'Air Law', front: 'CAR 401.05 Three Recency Windows', back: '5-Year: Acted as PIC/co-pilot. 24-Month: Recurrent training (e.g., TC Self-Paced Study Program). 6-Month (Passengers): 5 T/O & 5 landings (night pax = 5 at night).', ref: 'CAR 401.05' },
-      { id: 'f10', cat: 'Air Law', front: 'Mandatory Frequency (MF) 5 Radio Calls', back: '1) Before entering (5 min prior if possible), 2) Joining circuit, 3) Downwind (if applicable), 4) Final, 5) Clear of runway.', ref: 'CAR 602.97 / TC AIM' },
-      { id: 'f11', cat: 'Air Law', front: 'Class G Uncontrolled Airspace VFR Minima (Day)', back: '<1,000 ft AGL: 2 SM vis (1 SM heli), clear of cloud. ≥1,000 ft AGL: 1 SM vis, 500 ft V / 2,000 ft H from cloud.', ref: 'CAR 602.115' },
-      { id: 'f12', cat: 'Air Law', front: 'Special VFR (SVFR) Minima (Aeroplane)', back: 'Day: 1 SM vis, clear of cloud, within sight of ground, ATC authorization required. Night: 2-way radio required; generally authorized for landing only.', ref: 'TC AIM RAC 2.7.3' },
-      { id: 'f13', cat: 'Air Law', front: 'Minimum Safe Altitudes (CAR 602.14)', back: 'Built-up areas: 1,000 ft above highest obstacle within 2,000 ft horizontal radius. Non-built-up: 500 ft from any person/vessel/vehicle/structure. Wildlife: 2,000 ft AGL.', ref: 'CAR 602.14' },
-      { id: 'f14', cat: 'Air Law', front: 'Alcohol Rule in Canada (CAR 602.03)', back: '12 hours bottle-to-throttle rule, and not under the influence of alcohol or any drug that impairs ability to act as crew.', ref: 'CAR 602.03' },
-      { id: 'f15', cat: 'Meteorology', front: 'ISA Standard Atmosphere Values', back: '+15°C at sea level, 29.92 inHg (1013.25 hPa), lapse rate 1.98°C (~2°C) per 1,000 ft up to tropopause (36,090 ft, -56.5°C).', ref: 'TP 12881 Met' },
-      { id: 'f16', cat: 'Meteorology', front: 'DALR vs. SALR Lapse Rates', back: 'DALR = 3.0°C / 1,000 ft. SALR ≈ 1.5°C / 1,000 ft. Air is absolutely unstable if Environmental Lapse Rate (ELR) > DALR.', ref: 'TP 12881 Met' },
-      { id: 'f17', cat: 'Meteorology', front: 'Thunderstorm Ingredients & 3 Stages', back: 'Ingredients: Unstable air, Moisture, Lifting action. Stages: Cumulus (updrafts), Mature (updrafts + downdrafts + precip = peak hazard), Dissipating (downdrafts).', ref: 'TC AIM MET' },
-      { id: 'f18', cat: 'Meteorology', front: 'Mountain Wave Visual Clues', back: 'Wind >25 kt perpendicular to ridge + stable air: Cap clouds on ridge, Rotor clouds (extreme turbulence), and ACSL (standing lenticular) clouds.', ref: 'TP 12881 Met' },
-      { id: 'f19', cat: 'Meteorology', front: 'TAF Change Groups: FM, BECMG, TEMPO, PROB', back: 'FM: rapid permanent (<1 hr). BECMG: gradual permanent. TEMPO: temporary <1 hr at a time. PROB30/40: 30–40% probability of temporary hazard.', ref: 'MANAIR / TC AIM' },
-      { id: 'f20', cat: 'General Knowledge', front: 'Forward CG vs. Aft CG Effects', back: 'Forward CG: Higher stall speed, slower cruise, MORE stable, harder flare. Aft CG: Lower stall speed, faster cruise, LESS stable, harder spin recovery.', ref: 'TP 12881 Gen' },
-      { id: 'f21', cat: 'General Knowledge', front: 'Constant-Speed Prop Power Change Order', back: 'Power UP: Mixture → Prop → Throttle. Power DOWN: Throttle → Prop → Mixture. Avoid high MP with low RPM.', ref: 'TP 12881 Gen' },
-      { id: 'f22', cat: 'General Knowledge', front: 'Detonation vs. Pre-Ignition', back: 'Detonation: Explosive combustion AFTER spark (high CHT, low octane, overly lean). Pre-ignition: Ignition BEFORE spark from hot spot (carbon/plug).', ref: 'TP 12881 Gen' },
-      { id: 'f23', cat: 'General Knowledge', front: 'Vx vs. Vy with Altitude', back: 'Vx (best angle) INCREASES slightly with altitude; Vy (best rate) DECREASES with altitude. They meet at the Absolute Ceiling.', ref: 'TP 12881 Gen' },
-      { id: 'f24', cat: 'General Knowledge', front: 'Four Left-Turning Tendencies (CW Prop)', back: 'Torque (rolls left), P-Factor (descending right blade has higher AoA at high pitch), Slipstream (spirals into left tail), Gyroscopic Precession.', ref: 'TP 12881 Gen' }
-    ];
+  {
+    "id": "f1",
+    "cat": "Navigation",
+    "front": "TVMDC Rule & Sign Convention",
+    "back": "True → Variation → Magnetic → Deviation → Compass. True to Compass: East is Least (-), West is Best (+). Reverse signs going Compass to True.",
+    "ref": "TP 12881 Nav"
+  },
+  {
+    "id": "f2",
+    "cat": "Navigation",
+    "front": "Northern Hemisphere Compass Errors (ANDS & UNOS)",
+    "back": "ANDS: Accelerate North, Decelerate South (on E/W headings). UNOS: Undershoot North, Overshoot South (when turning onto N or S).",
+    "ref": "TP 12881 Nav"
+  },
+  {
+    "id": "f3",
+    "cat": "Navigation",
+    "front": "1-in-60 Rule (Track Error + Closing Angle)",
+    "back": "TE = (Dist Off / Dist Gone) × 60. CA = (Dist Off / Dist Rem) × 60. Total heading correction to go direct = TE + CA.",
+    "ref": "TP 12881 Nav"
+  },
+  {
+    "id": "f4",
+    "cat": "Navigation",
+    "front": "PNR (Point of No Return) Formula",
+    "back": "PNR Dist = (Safe Endurance × GS_out × GS_home) / (GS_out + GS_home). Wind ALWAYS reduces PNR distance.",
+    "ref": "TP 12881 Nav"
+  },
+  {
+    "id": "f5",
+    "cat": "Navigation",
+    "front": "ETP (Equal Time / Critical Point) Formula",
+    "back": "ETP Dist = (Total Distance × GS_home) / (GS_out + GS_home). Independent of fuel on board.",
+    "ref": "TP 12881 Nav"
+  },
+  {
+    "id": "f6",
+    "cat": "Navigation",
+    "front": "CDI Full-Scale Sensitivity: VOR vs. LOC vs. GPS",
+    "back": "VOR: 10° (2°/dot). Localizer: ~2.5° (~4× more sensitive). GPS: Enroute 5 NM (or 2 NM), Terminal 1 NM, Approach 0.3 NM.",
+    "ref": "TC AIM COM 4.9 / 5.8"
+  },
+  {
+    "id": "f7",
+    "cat": "Navigation",
+    "front": "Altimetry Errors: Pressure & Cold Temperature",
+    "back": "\"High to Low, Look Out Below\" & \"Hot to Cold, Look Out Below\" — True altitude is LOWER than indicated. 1 inHg ≈ 1,000 ft; 1 hPa ≈ 30 ft; ~4% per 10°C below ISA.",
+    "ref": "TC AIM AIR 1.5"
+  },
+  {
+    "id": "f8",
+    "cat": "Navigation",
+    "front": "VFR Cruising Altitudes (Southern vs. Northern Domestic)",
+    "back": "Above 3,000 ft AGL: 000°–179° = Odd + 500 ft; 180°–359° = Even + 500 ft. Southern = Magnetic Track; Northern = True Track.",
+    "ref": "TC AIM RAC 2.3.1"
+  },
+  {
+    "id": "f9",
+    "cat": "Navigation",
+    "front": "VNC vs. VTA Chart Scales",
+    "back": "VNC (1:500,000) ≈ 6.86 NM/inch (~8 SM). VTA (1:250,000) ≈ 3.43 NM/inch (~4 SM). 1 minute of latitude = 1 NM on any chart.",
+    "ref": "TP 12881 Nav"
+  },
+  {
+    "id": "f10",
+    "cat": "Navigation",
+    "front": "GNSS RAIM Satellite Requirements",
+    "back": "4 sats = 3D position; 5 sats = Fault Detection (FD); 6 sats = Fault Detection & Exclusion (FDE) (1 fewer with baro-aiding).",
+    "ref": "TC AIM COM 5.8"
+  },
+  {
+    "id": "f11",
+    "cat": "Navigation",
+    "front": "Fixed-Card ADF Bearing Formula",
+    "back": "Magnetic Bearing TO station = Magnetic Heading + Relative Bearing (subtract 360° if sum > 360°).",
+    "ref": "TC AIM COM 4.6"
+  },
+  {
+    "id": "f12",
+    "cat": "Navigation",
+    "front": "VFR Flight Plan / Itinerary Mandate",
+    "back": "Required beyond 25 NM from departure aerodrome. Close within 1 hour of ETA (or specified SAR time) to prevent overdue SAR action.",
+    "ref": "CAR 602.73"
+  },
+  {
+    "id": "f13",
+    "cat": "Air Law",
+    "front": "CAR 401.05 Three Recency Windows",
+    "back": "5-Year: Acted as PIC/co-pilot. 24-Month: Recurrent training (e.g., TC Self-Paced Study Program). 6-Month (Pax): 5 T/O & 5 landings (night pax = 5 at night).",
+    "ref": "TC AIM LRA 1.12"
+  },
+  {
+    "id": "f14",
+    "cat": "Air Law",
+    "front": "Mandatory Frequency (MF) 5 Radio Calls",
+    "back": "1) Before entering (≥5 min prior if possible), 2) Joining circuit, 3) Downwind (if applicable), 4) Final, 5) Clear of runway.",
+    "ref": "TC AIM RAC 4.5.4–4.5.6"
+  },
+  {
+    "id": "f15",
+    "cat": "Air Law",
+    "front": "Class G Uncontrolled Airspace VFR Minima (Day & Night)",
+    "back": "Day <1,000 ft AGL: 2 SM (1 SM heli), clear of cloud. Day ≥1,000 ft AGL: 1 SM, 500 ft V / 2,000 ft H. Night (all alts): 3 SM, 500 ft V / 2,000 ft H.",
+    "ref": "CAR 602.115"
+  },
+  {
+    "id": "f16",
+    "cat": "Air Law",
+    "front": "Special VFR (SVFR) Minima (Aeroplane)",
+    "back": "Control Zone + ATC clearance: 1 SM vis, clear of cloud, within sight of ground. Night: 2-way radio required; generally authorized for landing only.",
+    "ref": "TC AIM RAC 2.7.3"
+  },
+  {
+    "id": "f17",
+    "cat": "Air Law",
+    "front": "Minimum Safe Altitudes (Built-up, Non-built-up, Wildlife)",
+    "back": "Built-up: 1,000 ft above highest obstacle within 2,000 ft radius. Non-built-up: 500 ft from any person/vessel/vehicle/structure. Wildlife/sanctuaries: 2,000 ft AGL.",
+    "ref": "CAR 602.14 / TC AIM RAC"
+  },
+  {
+    "id": "f18",
+    "cat": "Air Law",
+    "front": "Supplemental Oxygen Rules (Unpressurized)",
+    "back": "10,000–13,000 ft ASL >30 min: all crew + ≥10% pax (min 1). Above 13,000 ft ASL (any duration): ALL persons on board.",
+    "ref": "CAR 605.31"
+  },
+  {
+    "id": "f19",
+    "cat": "Air Law",
+    "front": "Transponder Emergency & VFR Codes",
+    "back": "1200 = VFR ≤12,500 ft ASL (1400 above); 7700 = Emergency; 7600 = Comm Failure; 7500 = Unlawful Interference (Hijack).",
+    "ref": "TC AIM COM 8.6–8.8"
+  },
+  {
+    "id": "f20",
+    "cat": "Air Law",
+    "front": "ARCAL Pilot-Controlled Lighting (Type J vs. Type K)",
+    "back": "Type J: 5 clicks in 5 sec (ON 15 min). Type K: 7 clicks = HIGH (initial activation), 5 = MED, 3 = LOW. Re-keying resets the 15-min timer.",
+    "ref": "TC AIM AGA 7.14"
+  },
+  {
+    "id": "f21",
+    "cat": "Air Law",
+    "front": "ELT (406 MHz) Testing & Post-Flight Check",
+    "back": "Test ONLY during the first 5 minutes of any UTC hour, max 5 seconds. Listen on 121.5 MHz after hard landings to confirm no accidental trigger.",
+    "ref": "TC AIM SAR 3.4 / 3.9"
+  },
+  {
+    "id": "f22",
+    "cat": "Air Law",
+    "front": "14-Day Trigger NOTAM",
+    "back": "A temporary 14-day NOTAM alerting pilots that a permanent AIRAC amendment or AIP Supplement has just taken effect—verify the underlying publication.",
+    "ref": "TC AIM GEN 1.1.5 / AC 602-011"
+  },
+  {
+    "id": "f23",
+    "cat": "Air Law",
+    "front": "Mandatory Passenger Safety Briefing (6 Items)",
+    "back": "1) Normal/emergency exits, 2) Seatbelts/harnesses, 3) Seat backs & tray tables, 4) Carry-on stowage, 5) Oxygen (if applicable), 6) No smoking.",
+    "ref": "CAR 602.89"
+  },
+  {
+    "id": "f24",
+    "cat": "Air Law",
+    "front": "Alcohol Rule in Canada (CAR 602.03)",
+    "back": "12 hours bottle-to-throttle rule, and not under the influence of alcohol or any impairing drug.",
+    "ref": "CAR 602.03"
+  },
+  {
+    "id": "f25",
+    "cat": "Meteorology",
+    "front": "ISA Standard Atmosphere Values",
+    "back": "+15°C at sea level, 29.92 inHg (1013.25 hPa), lapse rate 1.98°C (~2°C) per 1,000 ft up to tropopause (36,090 ft, -56.5°C).",
+    "ref": "TP 12881 Met"
+  },
+  {
+    "id": "f26",
+    "cat": "Meteorology",
+    "front": "DALR vs. SALR Lapse Rates",
+    "back": "DALR = 3.0°C / 1,000 ft. SALR ≈ 1.5°C / 1,000 ft. Air is absolutely unstable if Environmental Lapse Rate (ELR) > DALR.",
+    "ref": "TP 12881 Met"
+  },
+  {
+    "id": "f27",
+    "cat": "Meteorology",
+    "front": "GFA Panels & Key Chart Symbols",
+    "back": "Issued 4×/day (T+0, T+6, T+12). Scalloped = organized BKN/OVC clouds (heights ASL); Solid green = continuous precip; Dashed green = intermittent/showery precip.",
+    "ref": "TC AIM MET 1.3.6 / 4.9"
+  },
+  {
+    "id": "f28",
+    "cat": "Meteorology",
+    "front": "AIRMET vs. SIGMET — Validity & Role",
+    "back": "Both valid up to 4 hrs (6 hrs VA/TC SIGMET) and automatically amend the GFA. SIGMET = severe hazards (TS, SEV ICG/TURB/MTW, VA). AIRMET = moderate/unforecast hazards (MOD ICG/TURB, widespread IFR, sfc wind >30 kt).",
+    "ref": "TC AIM MET 1.3.6 / MANAIR"
+  },
+  {
+    "id": "f29",
+    "cat": "Meteorology",
+    "front": "SIGMET / AIRMET Format Order",
+    "back": "FIR & ID → Valid Time (DDHHMM/DDHHMM) → Phenomenon & Intensity → Location → Altitude/FL → Movement & Trend (INTSF / WKN / NC).",
+    "ref": "MANAIR / AWSG"
+  },
+  {
+    "id": "f30",
+    "cat": "Meteorology",
+    "front": "TAF Change Groups: FM, BECMG, TEMPO, PROB",
+    "back": "FM: rapid permanent (<1 hr). BECMG: gradual permanent. TEMPO: temporary <1 hr at a time (<half period). PROB30/40: 30–40% probability of temporary hazard.",
+    "ref": "TC AIM MET 1.3.3"
+  },
+  {
+    "id": "f31",
+    "cat": "Meteorology",
+    "front": "Upper-Level Winds (FD/FB): 9900 & ≥100 kt Rule",
+    "back": "9900 = light & variable (<5 kt). If direction >36, subtract 50 from direction and add 100 to speed (e.g., 731960 = 230°T at 119 kt, -60°C).",
+    "ref": "TC AIM MET 1.3.7"
+  },
+  {
+    "id": "f32",
+    "cat": "Meteorology",
+    "front": "Rime Ice vs. Clear (Glaze) Ice",
+    "back": "Rime: -10°C to -20°C, small droplets (stratiform), rough/opaque. Clear: 0°C to -10°C, large droplets (cumuliform/FZRA), glossy/heavy, flows back.",
+    "ref": "TC AIM MET 2.4"
+  },
+  {
+    "id": "f33",
+    "cat": "Meteorology",
+    "front": "Thunderstorm Ingredients & 3 Stages",
+    "back": "Ingredients: Unstable air, Moisture, Lifting action. Stages: Cumulus (updrafts), Mature (updrafts + downdrafts + precip = peak hazard), Dissipating (downdrafts).",
+    "ref": "TC AIM MET"
+  },
+  {
+    "id": "f34",
+    "cat": "Meteorology",
+    "front": "Mountain Wave Visual Clues",
+    "back": "Wind >25 kt perpendicular to ridge + stable air: Cap clouds on ridge, Rotor clouds (extreme turbulence), and ACSL (standing lenticular) clouds.",
+    "ref": "TP 12881 Met"
+  },
+  {
+    "id": "f35",
+    "cat": "Meteorology",
+    "front": "Radiation Fog vs. Advection Fog",
+    "back": "Radiation: clear calm nights over land, burns off after sunrise. Advection: warm moist air over cold water (BC coast), persists day/night until wind shifts.",
+    "ref": "TP 12881 Met"
+  },
+  {
+    "id": "f36",
+    "cat": "General Knowledge",
+    "front": "Maneuvering Speed (Va) vs. Weight",
+    "back": "Va DECREASES with lighter weight: Va_new = Va_max × √(W_actual / W_max). A lighter aeroplane stalls at a lower speed.",
+    "ref": "TP 12881 Gen"
+  },
+  {
+    "id": "f37",
+    "cat": "General Knowledge",
+    "front": "60° Bank Load Factor & Stall Speed",
+    "back": "Load factor = 1 / cos(60°) = 2.0 G. Stall speed increases by √2 ≈ 1.414 (+41%).",
+    "ref": "TP 12881 Gen"
+  },
+  {
+    "id": "f38",
+    "cat": "General Knowledge",
+    "front": "Forward CG vs. Aft CG Effects",
+    "back": "Forward CG: Higher stall speed, slower cruise, MORE stable, harder flare. Aft CG: Lower stall speed, faster cruise, LESS stable, harder spin recovery.",
+    "ref": "TC AIM RAC 3.5"
+  },
+  {
+    "id": "f39",
+    "cat": "General Knowledge",
+    "front": "Constant-Speed Prop Power Change Order",
+    "back": "Power UP: Mixture → Prop → Throttle. Power DOWN: Throttle → Prop → Mixture. Avoid high MP with low RPM.",
+    "ref": "TP 12881 Gen"
+  },
+  {
+    "id": "f40",
+    "cat": "General Knowledge",
+    "front": "Detonation vs. Pre-Ignition",
+    "back": "Detonation: Explosive combustion AFTER spark (high CHT, low octane, overly lean). Pre-ignition: Ignition BEFORE spark from hot spot (carbon/plug).",
+    "ref": "TP 12881 Gen"
+  },
+  {
+    "id": "f41",
+    "cat": "General Knowledge",
+    "front": "Carburetor Icing (TC AIM AIR 2.3)",
+    "back": "Occurs -5°C to +30°C in humid air, most common at low/descent power. Symptoms: RPM drop (fixed) or MP drop (CS prop) + roughness. Apply FULL Carb Heat.",
+    "ref": "TC AIM AIR 2.3"
+  },
+  {
+    "id": "f42",
+    "cat": "General Knowledge",
+    "front": "Blocked Static Port Indications",
+    "back": "Altimeter freezes, VSI = 0, ASI reads LOW in climb / HIGH in descent. Pull Alternate Static Source (slightly lower cabin pressure → ASI & altimeter read slightly high).",
+    "ref": "TP 12881 Gen"
+  },
+  {
+    "id": "f43",
+    "cat": "General Knowledge",
+    "front": "CRFI (Canadian Runway Friction Index)",
+    "back": "Winter runway friction scale (~0.05 icy to ~0.80 dry). Lower CRFI = longer landing roll & sharply reduced crosswind limits. Not valid on standing water/slush.",
+    "ref": "TC AIM AGA 1.1.3"
+  },
+  {
+    "id": "f44",
+    "cat": "General Knowledge",
+    "front": "Four Left-Turning Tendencies (CW Prop)",
+    "back": "Torque (rolls left), P-Factor (descending right blade has higher AoA), Slipstream (spirals into left tail), Gyroscopic Precession.",
+    "ref": "TP 12881 Gen"
+  }
+];
 
     // --- DATA: CPL SCENARIOS ---
     const SCENARIOS = [
+  {
+    "id": "s1",
+    "tag": "Navigation & Fuel",
+    "loc": "CZBB → CYKA (VFR Cross-Country)",
+    "title": "Unexpected Headwind Near PNR",
+    "brief": "You planned a 180 NM VFR leg with 3.5 hrs safe endurance (after 30-min Day VFR reserve). Forecast was calm winds (100 kt GS). At 90 NM out, strong unforecast headwinds cut your outbound GS to 80 kt (meaning 120 kt GS home). Can you still safely reach destination, or are you past PNR?",
+    "choices": [
       {
-        id: 's1', tag: 'Navigation & Fuel', loc: 'CZBB → CYKA (VFR Cross-Country)',
-        title: 'Unexpected Headwind Near PNR',
-        brief: 'You planned a 180 NM VFR leg with 3.5 hrs safe endurance (after 30-min Day VFR reserve). Forecast was calm winds (100 kt GS). At 90 NM out, strong unforecast headwinds cut your outbound GS to 80 kt (meaning 120 kt GS home). Can you still safely reach destination, or are you past PNR?',
-        choices: [
-          { text: 'Check PNR: (3.5 × 80 × 120) / 200 = 168 NM. You are well before PNR, and 90 NM remaining at 80 kt takes 1.13 hr (total 2.25 hr < 3.5 hr) — continue while monitoring fuel.', ok: true },
-          { text: 'You must turn back immediately because headwinds always put PNR before the halfway point.', ok: false },
-          { text: 'Ignore PNR since ETP is already behind you.', ok: false }
-        ],
-        debrief: 'Great calculation! PNR is 168 NM (compared to 175 NM zero-wind). At 90 NM you have burned ~1.13 hr and need ~1.13 hr more (2.25 hr total), leaving well over your 30-min Day VFR reserve. Always re-compute GS and ETA at every checkpoint.'
+        "text": "Check PNR: (3.5 × 80 × 120) / 200 = 168 NM. You are well before PNR, and 90 NM remaining at 80 kt takes 1.13 hr (total 2.25 hr < 3.5 hr) — continue while monitoring fuel.",
+        "ok": true
       },
       {
-        id: 's2', tag: 'Air Law & Weather', loc: 'Coastal BC Control Zone',
-        title: 'Advection Fog Rolling In at Dusk',
-        brief: 'You are returning VFR to a Class D Control Zone 15 minutes before evening civil twilight ends. ATIS reports visibility 2 SM in mist, ceiling 900 ft OVC. You are Day/Night VFR only (no IFR rating). What is your legal and safe play?',
-        choices: [
-          { text: 'Enter the Control Zone normally since 2 SM meets Class G VFR minima.', ok: false },
-          { text: 'Request Special VFR (SVFR) to land if visibility stays ≥1 SM and you can remain clear of cloud in sight of ground — or divert early to a clear VFR alternate before nightfall.', ok: true },
-          { text: 'Climb above the 900 ft overcast layer and fly VFR Over-the-Top without a rating.', ok: false }
-        ],
-        debrief: 'Class D requires 3 SM for normal VFR, so you cannot enter VFR. SVFR (1 SM, clear of cloud, sight of ground) is legal by day (and for landing at night with 2-way radio + ATC clearance), but advection fog deteriorates fast—diverting early to a VFR alternate is often the sharpest commercial ADM call.'
+        "text": "You must turn back immediately because headwinds always put PNR before the halfway point.",
+        "ok": false
       },
       {
-        id: 's3', tag: 'Navigation & Altimetry', loc: 'Interior BC Mountain Pass',
-        title: 'Altimeter Error in Cold Air & Falling Pressure',
-        brief: 'You departed an aerodrome with altimeter 30.12 inHg and +10°C. One hour later, crossing a mountain ridge at 8,500 ft indicated without updating your altimeter, local pressure is 29.62 inHg and OAT is -15°C. What is happening to your terrain clearance?',
-        choices: [
-          { text: 'You are ~500 ft HIGHER than indicated because cold air is denser.', ok: false },
-          { text: 'Both lower pressure (~500 ft) and colder air compound against you — your TRUE altitude is substantially LOWER than 8,500 ft.', ok: true },
-          { text: 'Pressure error and temperature error cancel each other out.', ok: false }
-        ],
-        debrief: '"High to Low, Look Out Below" AND "Hot to Cold, Look Out Below." A 0.50 inHg drop alone puts you ~500 ft lower than indicated, plus cold-temperature altimetry error subtracts hundreds more feet. Update altimeter settings frequently and add cold-weather altitude buffers over terrain.'
-      },
-      {
-        id: 's4', tag: 'Systems & Emergencies', loc: 'Enroute Cruise (6,500 ft ASL)',
-        title: 'Suspected Static Port Icing / Blockage',
-        brief: 'After passing through a brief shower near freezing level, you initiate a climb to 7,500 ft. Your altimeter stays frozen at 6,500 ft, VSI reads 0, and your airspeed indicator drops steadily despite normal climb pitch and power. What is your diagnosis and action?',
-        choices: [
-          { text: 'Pitot tube is blocked; turn on Pitot Heat and pitch down immediately.', ok: false },
-          { text: 'Static port is blocked; maintain known pitch/power, open the Alternate Static Source, and expect slightly higher ASI and altimeter readings.', ok: true },
-          { text: 'Engine is losing power due to carb ice; descend immediately.', ok: false }
-        ],
-        debrief: 'Frozen altimeter + VSI at 0 + ASI reading artificially LOW in a climb is the textbook blocked static port signature. Opening the alternate static source draws slightly lower cabin pressure, restoring instrument trends (with minor high-indication bias).'
-      },
-      {
-        id: 's5', tag: 'Air Law & Comms', loc: 'Uncontrolled Aerodrome (MF Area)',
-        title: 'Inbound to a Busy Mandatory Frequency Field',
-        brief: 'You are 12 NM out (about 6 minutes) inbound to an uncontrolled aerodrome with an MF (5 NM radius). What is the proper sequence of mandatory radio calls under CAR 602.97 / TC AIM?',
-        choices: [
-          { text: 'Call once on downwind and once on final.', ok: false },
-          { text: 'Call ≥5 min before entering MF with position/altitude/intentions, then joining circuit, downwind (if applicable), final, and clear of runway.', ok: true },
-          { text: 'Only call if you hear other traffic on frequency.', ok: false }
-        ],
-        debrief: 'All 5 MF calls are mandatory regardless of whether you hear traffic: (1) ≥5 min prior to entering, (2) joining circuit, (3) downwind, (4) final, and (5) clear of the runway.'
-      },
-      {
-        id: 's6', tag: 'Performance & W&B', loc: 'High-Elevation Summer Strip (3,500 ft PA, 30°C)',
-        title: 'High Density Altitude & Aft-CG Check',
-        brief: 'You are loading passengers and bags for a charter out of a 3,500 ft PA runway at 30°C OAT. ISA at 3,500 ft is +8°C, so Density Altitude is over 6,100 ft. Your cargo puts CG right at the aft limit. What combined risk do you face?',
-        choices: [
-          { text: 'Shorter takeoff roll and higher longitudinal stability.', ok: false },
-          { text: 'Significantly longer takeoff roll, weak climb rate, plus reduced longitudinal stability and much harder stall/spin recovery.', ok: true },
-          { text: 'No issue as long as gross weight is 10 lb under MTOW.', ok: false }
-        ],
-        debrief: 'High DA (~6,100 ft) dramatically increases takeoff distance and reduces climb gradient. Combining that with an aft-limit CG reduces longitudinal stability and makes pitch control/stall recovery unforgiving—re-balance weight forward or reduce payload/wait for cooler temps.'
+        "text": "Ignore PNR since ETP is already behind you.",
+        "ok": false
       }
-    ];
+    ],
+    "debrief": "Great calculation! PNR is 168 NM (compared to 175 NM zero-wind). At 90 NM you have burned ~1.13 hr and need ~1.13 hr more (2.25 hr total), leaving well over your 30-min Day VFR reserve. Always re-compute GS and ETA at every checkpoint."
+  },
+  {
+    "id": "s2",
+    "tag": "Air Law & Weather",
+    "loc": "Coastal BC Control Zone",
+    "title": "Advection Fog Rolling In at Dusk",
+    "brief": "You are returning VFR to a Class D Control Zone 15 minutes before evening civil twilight ends. ATIS reports visibility 2 SM in mist, ceiling 900 ft OVC. You are Day/Night VFR only (no IFR rating). What is your legal and safe play?",
+    "choices": [
+      {
+        "text": "Enter the Control Zone normally since 2 SM meets Class G VFR minima.",
+        "ok": false
+      },
+      {
+        "text": "Request Special VFR (SVFR) to land if visibility stays ≥1 SM and you can remain clear of cloud in sight of ground — or divert early to a clear VFR alternate before nightfall.",
+        "ok": true
+      },
+      {
+        "text": "Climb above the 900 ft overcast layer and fly VFR Over-the-Top without a rating.",
+        "ok": false
+      }
+    ],
+    "debrief": "Class D requires 3 SM for normal VFR. SVFR (TC AIM RAC 2.7.3: 1 SM, clear of cloud, sight of ground) is legal by day and for landing at night with 2-way radio + ATC clearance, but advection fog deteriorates fast—diverting early to a VFR alternate is often the sharpest commercial ADM call."
+  },
+  {
+    "id": "s3",
+    "tag": "Navigation & Altimetry",
+    "loc": "Interior BC Mountain Pass",
+    "title": "Altimeter Error in Cold Air & Falling Pressure",
+    "brief": "You departed an aerodrome with altimeter 30.12 inHg and +10°C. One hour later, crossing a mountain ridge at 8,500 ft indicated without updating your altimeter, local pressure is 29.62 inHg and OAT is -15°C. What is happening to your terrain clearance?",
+    "choices": [
+      {
+        "text": "You are ~500 ft HIGHER than indicated because cold air is denser.",
+        "ok": false
+      },
+      {
+        "text": "Both lower pressure (~500 ft) and colder air compound against you — your TRUE altitude is substantially LOWER than 8,500 ft.",
+        "ok": true
+      },
+      {
+        "text": "Pressure error and temperature error cancel each other out.",
+        "ok": false
+      }
+    ],
+    "debrief": "TC AIM AIR 1.5: \"High to Low, Look Out Below\" AND \"Hot to Cold, Look Out Below.\" A 0.50 inHg drop alone puts you ~500 ft lower than indicated, plus cold-temperature altimetry error subtracts hundreds more feet."
+  },
+  {
+    "id": "s4",
+    "tag": "Systems & Emergencies",
+    "loc": "Enroute Cruise (6,500 ft ASL)",
+    "title": "Suspected Static Port Icing / Blockage",
+    "brief": "After passing through a brief shower near freezing level, you initiate a climb to 7,500 ft. Your altimeter stays frozen at 6,500 ft, VSI reads 0, and your airspeed indicator drops steadily despite normal climb pitch and power. What is your diagnosis and action?",
+    "choices": [
+      {
+        "text": "Pitot tube is blocked; turn on Pitot Heat and pitch down immediately.",
+        "ok": false
+      },
+      {
+        "text": "Static port is blocked; maintain known pitch/power, open the Alternate Static Source, and expect slightly higher ASI and altimeter readings.",
+        "ok": true
+      },
+      {
+        "text": "Engine is losing power due to carb ice; descend immediately.",
+        "ok": false
+      }
+    ],
+    "debrief": "Frozen altimeter + VSI at 0 + ASI reading artificially LOW in a climb is the textbook blocked static port signature. Opening the alternate static source draws slightly lower cabin pressure, restoring instrument trends."
+  },
+  {
+    "id": "s5",
+    "tag": "Air Law & Comms",
+    "loc": "Uncontrolled Aerodrome (MF Area)",
+    "title": "Inbound to a Busy Mandatory Frequency Field",
+    "brief": "You are 12 NM out (about 6 minutes) inbound to an uncontrolled aerodrome with an MF (5 NM radius). What is the proper sequence of mandatory radio calls under CAR 602.97 / TC AIM RAC 4.5.4?",
+    "choices": [
+      {
+        "text": "Call once on downwind and once on final.",
+        "ok": false
+      },
+      {
+        "text": "Call ≥5 min before entering MF with position/altitude/intentions, then joining circuit, downwind (if applicable), final, and clear of runway.",
+        "ok": true
+      },
+      {
+        "text": "Only call if you hear other traffic on frequency.",
+        "ok": false
+      }
+    ],
+    "debrief": "All 5 MF calls are mandatory regardless of whether you hear traffic: (1) ≥5 min prior to entering, (2) joining circuit, (3) downwind, (4) final, and (5) clear of the runway."
+  },
+  {
+    "id": "s6",
+    "tag": "Performance & W&B",
+    "loc": "High-Elevation Summer Strip (3,500 ft PA, 30°C)",
+    "title": "High Density Altitude & Aft-CG Check",
+    "brief": "You are loading passengers and bags for a charter out of a 3,500 ft PA runway at 30°C OAT. ISA at 3,500 ft is +8°C, so Density Altitude is over 6,100 ft. Your cargo puts CG right at the aft limit. What combined risk do you face?",
+    "choices": [
+      {
+        "text": "Shorter takeoff roll and higher longitudinal stability.",
+        "ok": false
+      },
+      {
+        "text": "Significantly longer takeoff roll, weak climb rate, plus reduced longitudinal stability and much harder stall/spin recovery.",
+        "ok": true
+      },
+      {
+        "text": "No issue as long as gross weight is 10 lb under MTOW.",
+        "ok": false
+      }
+    ],
+    "debrief": "High DA (~6,100 ft) dramatically increases takeoff distance and reduces climb gradient. Combining that with an aft-limit CG reduces longitudinal stability and makes stall recovery unforgiving."
+  },
+  {
+    "id": "s7",
+    "tag": "MET • GFA & AIRMET",
+    "loc": "Enroute Mountain Valley (VFR)",
+    "title": "Fresh AIRMET Issued Mid-Flight",
+    "brief": "Your morning GFA Clouds & Weather panel showed scattered clouds and VFR along your route. Enroute, FIC broadcasts a newly issued AIRMET valid for 4 hours reporting widespread IFR (vis 2 SM in snow) and moderate mountain wave turbulence ahead. Your GFA still looks clear—which governs?",
+    "choices": [
+      {
+        "text": "Follow the GFA since it is the primary forecast chart.",
+        "ok": false
+      },
+      {
+        "text": "The AIRMET automatically amends the GFA — treat the route ahead as IFR + moderate mountain wave and divert/turn back early.",
+        "ok": true
+      },
+      {
+        "text": "Ignore AIRMETs unless a SIGMET is issued.",
+        "ok": false
+      }
+    ],
+    "debrief": "TC AIM MET 1.3.6: GFAs are not directly reissued; AIRMETs and SIGMETs automatically amend the corresponding GFA. Never fly VFR into an active IFR/mountain-wave AIRMET."
+  },
+  {
+    "id": "s8",
+    "tag": "AGA • Winter Ops",
+    "loc": "Northern Aerodrome (Snow-Covered Runway)",
+    "title": "Low CRFI & Gusty Crosswind Landing",
+    "brief": "ATIS reports Runway 27 covered in compact snow with CRFI 0.22 and winds 340° at 16 kt (about a 15 kt crosswind, right at your POH dry-runway demonstrated limit). How does TC AIM AGA 1.1.3 change your decision?",
+    "choices": [
+      {
+        "text": "Land normally since 15 kt is within the POH dry-runway demonstrated crosswind.",
+        "ok": false
+      },
+      {
+        "text": "A CRFI of 0.22 sharply cuts your safe crosswind limit and increases landing distance — divert to a better-aligned or bare/higher-CRFI runway.",
+        "ok": true
+      },
+      {
+        "text": "CRFI only applies to jet transport aircraft.",
+        "ok": false
+      }
+    ],
+    "debrief": "TC AIM AGA 1.1.3: POH crosswind values assume dry pavement. Low CRFI (0.22) dramatically lowers maximum safe crosswind and extends stopping distance—divert or pick a runway aligned into wind."
+  },
+  {
+    "id": "s9",
+    "tag": "AGA & SAR • Night Ops",
+    "loc": "Uncontrolled Aerodrome at Night (Type K ARCAL)",
+    "title": "ARCAL Activation & Post-Hard-Landing ELT Check",
+    "brief": "Approaching an uncontrolled field at night with Type K ARCAL, you key the mic 7 times to get HIGH intensity lights (15-min timer). After a gusty, firm touchdown, you taxi clear. What two TC AIM checks keep you safe and compliant?",
+    "choices": [
+      {
+        "text": "Re-key on final if the 15-min timer is close, and monitor 121.5 MHz before shutdown to ensure the ELT didn't trigger.",
+        "ok": true
+      },
+      {
+        "text": "Only 3 clicks are needed to turn Type K on initially, and ELTs only trigger in water.",
+        "ok": false
+      },
+      {
+        "text": "Test the ELT for 15 seconds on the ramp to verify it still works.",
+        "ok": false
+      }
+    ],
+    "debrief": "TC AIM AGA 7.14 & SAR 3.4: Type K requires 7 clicks initially (refreshing resets the 15-min timer), and listening on 121.5 MHz after any firm landing prevents false SAR alerts."
+  },
+  {
+    "id": "s10",
+    "tag": "GEN & AGA • Preflight",
+    "loc": "Destination Aerodrome (Trigger NOTAM)",
+    "title": "14-Day Trigger NOTAM & Temporary Displaced Threshold",
+    "brief": "During preflight, you spot a 14-day Trigger NOTAM referencing a new AIP Supplement, plus a local NOTAM noting a temporary displaced threshold marked by cones and wing bar lights shortening usable landing distance by 800 ft. What must you verify?",
+    "choices": [
+      {
+        "text": "Ignore the Trigger NOTAM since it expires in 14 days anyway.",
+        "ok": false
+      },
+      {
+        "text": "Read the referenced AIP Supplement/AIRAC change AND recalculate landing distance against the remaining usable runway length stated in the NOTAM.",
+        "ok": true
+      },
+      {
+        "text": "Land on the closed portion before the cones if you need extra stopping room.",
+        "ok": false
+      }
+    ],
+    "debrief": "TC AIM GEN 1.1.5 & 2026–2027 Self-Paced Study Program: Trigger NOTAMs alert you to active permanent/supplement changes, and displaced-threshold NOTAMs define the closed length and remaining usable runway—never touch down before a displaced threshold."
+  }
+];
 
     // --- STATE ---
     const STORAGE_KEY = 'cpl_currency_trainer_v1';
