@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CPL Currency" />
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png" />
+  <title>CPL Currency Trainer — Transport Canada (TP 12881)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+      -webkit-tap-highlight-color: transparent;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .font-mono-num { font-family: 'JetBrains Mono', monospace; }
+    .card-glass {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .flip-perspective { perspective: 1200px; }
+    .flip-inner {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back { transform: rotateY(180deg); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 md:pb-10">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center shrink-0">
+          <i data-lucide="compass" class="w-5 h-5 text-sky-400"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-white tracking-tight truncate">CPL Currency Trainer</h1>
+          <p class="text-[11px] text-slate-400 truncate">Transport Canada TP 12881 • Nav-Weighted</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-400/25 flex items-center gap-1.5" title="Current Correct Streak">
+          <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span id="header-streak" class="font-mono-num text-xs font-semibold text-amber-300">0</span>
+        </div>
+        <div class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-400/25 flex items-center gap-1.5" title="Mastered Flashcards">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span id="header-mastered" class="font-mono-num text-xs font-semibold text-emerald-300">0/24</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop Tabs -->
+    <nav class="hidden md:block border-t border-slate-800/60">
+      <div class="max-w-3xl mx-auto px-4 flex gap-1">
+        <button data-tab="drill" class="nav-btn px-4 py-2.5 text-xs font-semibold flex items-center gap-2 border-b-2 transition-colors">
+          <i data-lucide="zap" class="w-4 h-4"></i> 5-Min Drill
+        </button>
+        <button data-tab="cards" class="nav-btn px-4 py-2.5 text-xs font-semibold flex items-center gap-2 border-b-2 transition-colors">
+          <i data-lucide="layers" class="w-4 h-4"></i> Flashcards
+        </button>
+        <button data-tab="scenarios" class="nav-btn px-4 py-2.5 text-xs font-semibold flex items-center gap-2 border-b-2 transition-colors">
+          <i data-lucide="plane-takeoff" class="w-4 h-4"></i> CPL Scenarios
+        </button>
+        <button data-tab="e6b" class="nav-btn px-4 py-2.5 text-xs font-semibold flex items-center gap-2 border-b-2 transition-colors">
+          <i data-lucide="calculator" class="w-4 h-4"></i> Nav / E6B Lab
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 pt-4 space-y-5">
+
+    <!-- Subject Readiness Strip -->
+    <section class="card-glass rounded-2xl p-3.5">
+      <div class="flex items-center justify-between mb-2.5">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Currency Readiness by Area</span>
+        <button id="btn-reset-progress" class="text-[11px] text-slate-400 hover:text-rose-400 transition-colors">Reset Stats</button>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="readiness-grid"></div>
+    </section>
+
+    <!-- VIEW 1: 5-MIN DRILL -->
+    <section id="view-drill" class="space-y-4">
+      <!-- Category Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="drill-filters">
+        <button data-cat="All" class="drill-filter px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all">All Mix</button>
+        <button data-cat="Navigation" class="drill-filter px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all">Navigation (Priority)</button>
+        <button data-cat="Air Law" class="drill-filter px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all">Air Law</button>
+        <button data-cat="Meteorology" class="drill-filter px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all">Meteorology</button>
+        <button data-cat="General Knowledge" class="drill-filter px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all">Gen Knowledge</button>
+      </div>
+
+      <!-- Quiz Card -->
+      <div class="card-glass rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <span id="drill-badge" class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wide bg-sky-500/15 text-sky-300 border border-sky-400/25">Navigation</span>
+          <span id="drill-counter" class="font-mono-num text-xs text-slate-400">Q 1 / 20</span>
+        </div>
+
+        <h2 id="drill-question" class="text-base sm:text-lg font-semibold text-white leading-snug"></h2>
+
+        <div id="drill-options" class="space-y-2.5"></div>
+
+        <!-- Explanation Box -->
+        <div id="drill-feedback" class="hidden rounded-xl p-4 text-sm leading-relaxed border">
+          <div class="flex items-center gap-2 font-bold mb-1" id="drill-feedback-title"></div>
+          <p id="drill-feedback-text" class="text-slate-200"></p>
+          <p id="drill-feedback-ref" class="text-xs text-slate-400 mt-2 font-mono-num"></p>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button id="btn-drill-shuffle" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 flex items-center gap-1.5 transition-colors">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Shuffle
+          </button>
+          <button id="btn-drill-next" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors">
+            Next Question <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ACTIVE-RECALL FLASHCARDS -->
+    <section id="view-cards" class="hidden space-y-4">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="card-filters">
+          <button data-cat="All" class="card-filter px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap">All</button>
+          <button data-cat="Navigation" class="card-filter px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap">Navigation</button>
+          <button data-cat="Air Law" class="card-filter px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap">Air Law</button>
+          <button data-cat="Meteorology" class="card-filter px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap">Meteorology</button>
+          <button data-cat="General Knowledge" class="card-filter px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap">Gen Knowledge</button>
+        </div>
+        <span id="card-counter" class="font-mono-num text-xs text-slate-400">1 / 24</span>
+      </div>
+
+      <!-- Flip Card -->
+      <div class="flip-perspective">
+        <div id="flashcard-inner" class="flip-inner relative min-h-[260px] cursor-pointer select-none">
+          <!-- Front -->
+          <div class="flip-face card-glass rounded-2xl p-6 flex flex-col justify-between min-h-[260px]">
+            <div class="flex items-center justify-between">
+              <span id="card-cat-badge" class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wide bg-sky-500/15 text-sky-300 border border-sky-400/25">Navigation</span>
+              <span id="card-status-pill" class="text-[11px] font-medium text-slate-400">Unseen</span>
+            </div>
+            <p id="card-front-text" class="text-lg sm:text-xl font-bold text-white text-center leading-snug my-6"></p>
+            <div class="text-center text-xs text-sky-400 flex items-center justify-center gap-1.5">
+              <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Tap card to reveal answer
+            </div>
+          </div>
+
+          <!-- Back -->
+          <div class="flip-face flip-back card-glass rounded-2xl p-6 flex flex-col justify-between min-h-[260px] absolute inset-0 border-sky-500/40">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Answer & Reference</span>
+              <span id="card-ref-badge" class="font-mono-num text-[11px] text-slate-400"></span>
+            </div>
+            <p id="card-back-text" class="text-sm sm:text-base text-slate-100 leading-relaxed my-4"></p>
+            <div class="text-center text-xs text-slate-400">Rate your recall below</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spaced Repetition Rating Buttons -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <button data-rate="again" class="rate-btn py-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-bold flex flex-col items-center gap-0.5 transition-colors">
+          <span>Again</span>
+          <span class="text-[10px] font-normal text-rose-300/70">Review soon</span>
+        </button>
+        <button data-rate="good" class="rate-btn py-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-bold flex flex-col items-center gap-0.5 transition-colors">
+          <span>Good</span>
+          <span class="text-[10px] font-normal text-amber-300/70">Keep fresh</span>
+        </button>
+        <button data-rate="mastered" class="rate-btn py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-bold flex flex-col items-center gap-0.5 transition-colors">
+          <span>Locked In</span>
+          <span class="text-[10px] font-normal text-emerald-300/70">Mastered</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: CPL SCENARIOS -->
+    <section id="view-scenarios" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-bold text-white">Commercial Pilot Decision Scenarios</h2>
+          <p class="text-xs text-slate-400">Real-world Canadian VFR/commercial judgment calls</p>
+        </div>
+        <span id="scenario-counter" class="font-mono-num text-xs text-slate-400">1 / 6</span>
+      </div>
+
+      <div class="card-glass rounded-2xl p-5 space-y-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="scenario-tag" class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase bg-indigo-500/15 text-indigo-300 border border-indigo-400/25"></span>
+          <span id="scenario-loc" class="font-mono-num text-xs text-slate-400"></span>
+        </div>
+
+        <h3 id="scenario-title" class="text-lg font-bold text-white"></h3>
+        <p id="scenario-brief" class="text-sm text-slate-300 leading-relaxed bg-slate-900/70 p-3.5 rounded-xl border border-slate-800"></p>
+
+        <div id="scenario-choices" class="space-y-2.5"></div>
+
+        <div id="scenario-debrief" class="hidden rounded-xl p-4 border text-sm leading-relaxed">
+          <div id="scenario-debrief-title" class="font-bold mb-1"></div>
+          <p id="scenario-debrief-text" class="text-slate-200"></p>
+        </div>
+
+        <div class="flex justify-between pt-2">
+          <button id="btn-scen-prev" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300">Previous</button>
+          <button id="btn-scen-next" class="px-5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold">Next Scenario</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: NAV / E6B LAB -->
+    <section id="view-e6b" class="hidden space-y-4">
+      <!-- Tool 1: 1-in-60 Track Error & Closing Angle -->
+      <div class="card-glass rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-white">1-in-60 Off-Track Correction</h2>
+            <p class="text-xs text-slate-400">TE = (Off / Gone) × 60 &nbsp;•&nbsp; CA = (Off / Rem) × 60</p>
+          </div>
+          <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/15 text-sky-300">NAV</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Dist Off (NM)</label>
+            <input id="inp-off" type="number" step="0.5" value="4" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-mono-num text-white focus:border-sky-400 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Dist Gone (NM)</label>
+            <input id="inp-gone" type="number" step="1" value="40" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-mono-num text-white focus:border-sky-400 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Dist Rem (NM)</label>
+            <input id="inp-rem" type="number" step="1" value="60" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-mono-num text-white focus:border-sky-400 outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center bg-slate-900/70 rounded-xl p-3 border border-slate-800">
+          <div>
+            <div class="text-[10px] uppercase text-slate-400">Track Error</div>
+            <div id="out-te" class="font-mono-num text-base font-bold text-sky-400">6.0°</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase text-slate-400">Closing Angle</div>
+            <div id="out-ca" class="font-mono-num text-base font-bold text-indigo-400">4.0°</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase text-slate-400">Total Turn</div>
+            <div id="out-tot" class="font-mono-num text-base font-bold text-emerald-400">10.0°</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool 2: PNR & ETP Calculator -->
+      <div class="card-glass rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-white">PNR & Critical Point (ETP)</h2>
+            <p class="text-xs text-slate-400">Safe endurance & wind-effect check</p>
+          </div>
+          <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/15 text-sky-300">NAV</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Total Dist (NM)</label>
+            <input id="inp-dist" type="number" value="240" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-mono-num text-white focus:border-sky-400 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Safe Endur (hr)</label>
+            <input id="inp-endur" type="number" step="0.1" value="3.5" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-mono-num text-white focus:border-sky-400 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">GS Out (kt)</label>
+            <input id="inp-gsout" type="number" value="110" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-mono-num text-white focus:border-sky-400 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">GS Home (kt)</label>
+            <input id="inp-gshome" type="number" value="90" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-mono-num text-white focus:border-sky-400 outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 text-center bg-slate-900/70 rounded-xl p-3 border border-slate-800">
+          <div>
+            <div class="text-[10px] uppercase text-slate-400">PNR Distance / Time</div>
+            <div id="out-pnr" class="font-mono-num text-sm sm:text-base font-bold text-amber-300">173.3 NM • 1.58 hr</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase text-slate-400">ETP Distance / Time</div>
+            <div id="out-etp" class="font-mono-num text-sm sm:text-base font-bold text-emerald-300">108.0 NM • 0.98 hr</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool 3: Density Altitude & Cloud Base -->
+      <div class="card-glass rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-white">Density Altitude & Convective Cloud Base</h2>
+            <p class="text-xs text-slate-400">DA = PA + 120(OAT - ISA) &nbsp;•&nbsp; Base ≈ ((T - Td)/2.5) × 1000</p>
+          </div>
+          <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-300">MET / PERF</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Press Alt (ft)</label>
+            <input id="inp-pa" type="number" step="100" value="3000" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-mono-num text-white focus:border-sky-400 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">OAT (°C)</label>
+            <input id="inp-oat" type="number" value="24" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-mono-num text-white focus:border-sky-400 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Dew Pt (°C)</label>
+            <input id="inp-dp" type="number" value="14" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-mono-num text-white focus:border-sky-400 outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center bg-slate-900/70 rounded-xl p-3 border border-slate-800">
+          <div>
+            <div class="text-[10px] uppercase text-slate-400">ISA Temp</div>
+            <div id="out-isa" class="font-mono-num text-base font-bold text-slate-200">+9.0°C</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase text-slate-400">Density Alt</div>
+            <div id="out-da" class="font-mono-num text-base font-bold text-rose-300">4,800 ft</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase text-slate-400">Cloud Base</div>
+            <div id="out-cb" class="font-mono-num text-base font-bold text-sky-300">4,000 ft AGL</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool 4: TVMDC Converter -->
+      <div class="card-glass rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-white">TVMDC Heading Converter</h2>
+            <p class="text-xs text-slate-400">True → Compass: East is Least (-), West is Best (+)</p>
+          </div>
+          <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/15 text-sky-300">NAV</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">True Hdg (°)</label>
+            <input id="inp-th" type="number" value="095" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-mono-num text-white focus:border-sky-400 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Var (+W / -E)</label>
+            <input id="inp-var" type="number" value="-16" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-mono-num text-white focus:border-sky-400 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Dev (+W / -E)</label>
+            <input id="inp-dev" type="number" value="2" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-mono-num text-white focus:border-sky-400 outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 text-center bg-slate-900/70 rounded-xl p-3 border border-slate-800">
+          <div>
+            <div class="text-[10px] uppercase text-slate-400">Magnetic Heading</div>
+            <div id="out-mh" class="font-mono-num text-base font-bold text-sky-300">079°M</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase text-slate-400">Compass Heading</div>
+            <div id="out-ch" class="font-mono-num text-base font-bold text-emerald-300">081°C</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-slate-950/95 backdrop-blur-lg border-t border-slate-800 px-2 py-1.5">
+    <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+      <button data-tab="drill" class="nav-btn-mob flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold gap-1 transition-colors">
+        <i data-lucide="zap" class="w-5 h-5"></i>
+        <span>Drill</span>
+      </button>
+      <button data-tab="cards" class="nav-btn-mob flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold gap-1 transition-colors">
+        <i data-lucide="layers" class="w-5 h-5"></i>
+        <span>Cards</span>
+      </button>
+      <button data-tab="scenarios" class="nav-btn-mob flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold gap-1 transition-colors">
+        <i data-lucide="plane-takeoff" class="w-5 h-5"></i>
+        <span>Scenarios</span>
+      </button>
+      <button data-tab="e6b" class="nav-btn-mob flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold gap-1 transition-colors">
+        <i data-lucide="calculator" class="w-5 h-5"></i>
+        <span>E6B Lab</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Reset Toast -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-xl bg-slate-800 border border-slate-600 text-xs font-semibold text-white shadow-xl"></div>
+
+  <script>
+    // --- DATA: QUIZ QUESTIONS (Nav-weighted) ---
+    const QUIZ_BANK = [
+      {
+        id: 'n1', cat: 'Navigation',
+        q: 'You are flying a true heading of 090° in BC where variation is 16°E, and compass deviation is 2°W. What is your Compass Heading?',
+        opts: ['072°C', '076°C', '104°C', '108°C'],
+        ans: 1,
+        exp: 'TVMDC (East is Least, West is Best): 090°T - 16°E = 074°M. Then 074°M + 2°W = 076°C.',
+        ref: 'TP 12881 • Navigation (Compass & Magnetism)'
+      },
+      {
+        id: 'n2', cat: 'Navigation',
+        q: 'After flying 40 NM of a 100 NM leg, you find yourself 4 NM left of track. Using the 1-in-60 rule, what total heading change brings you direct to destination?',
+        opts: ['6° Right', '10° Right', '4° Right', '10° Left'],
+        ans: 1,
+        exp: 'Track Error = (4 / 40) × 60 = 6°. Closing Angle = (4 / 60) × 60 = 4°. Since you are LEFT of track, turn RIGHT by 6° + 4° = 10°.',
+        ref: 'TP 12881 • Dead Reckoning (1-in-60 Rule)'
+      },
+      {
+        id: 'n3', cat: 'Navigation',
+        q: 'You want to track INBOUND on the 240° radial of a VOR. What OBS setting gives a centered needle with a TO indication?',
+        opts: ['240°', '060°', '150°', '330°'],
+        ans: 1,
+        exp: 'VOR radials always radiate FROM the station. Tracking inbound on the 240° radial means flying the reciprocal magnetic track: 060° TO.',
+        ref: 'TC AIM COM 3.8 • VOR Navigation'
+      },
+      {
+        id: 'n4', cat: 'Navigation',
+        q: 'How does any headwind or tailwind affect your Point of No Return (PNR) distance compared to zero wind?',
+        opts: ['Tailwind increases PNR; headwind decreases PNR', 'Headwind increases PNR; tailwind decreases PNR', 'Any wind along track ALWAYS decreases PNR distance', 'Wind only affects ETP, not PNR'],
+        ans: 2,
+        exp: 'PNR = (E × GS_out × GS_home) / (GS_out + GS_home). Because (V+W)(V-W) = V² - W² < V², any wind component strictly reduces PNR distance.',
+        ref: 'TP 12881 • Navigation Calculations'
+      },
+      {
+        id: 'n5', cat: 'Navigation',
+        q: 'On a VNC (1:500,000), how many nautical miles does 1 inch represent, and how does a Great Circle appear?',
+        opts: ['~6.86 NM/in; nearly a straight line', '~3.43 NM/in; curved toward the equator', '~6.86 NM/in; curved toward the equator', '~8.00 NM/in; nearly a straight line'],
+        ans: 0,
+        exp: 'A VNC (1:500,000) is ~6.86 NM per inch (~8 SM). Because it uses a Lambert Conformal Conic projection, Great Circles appear nearly straight.',
+        ref: 'TP 12881 • Charts & Projections'
+      },
+      {
+        id: 'n6', cat: 'Navigation',
+        q: 'You are flying a magnetic heading of 300° and your fixed-card ADF needle points to 090° relative. What is your Magnetic Bearing TO the NDB?',
+        opts: ['210°M', '030°M', '390°M (030°M)', '120°M'],
+        ans: 1,
+        exp: 'MB = MH + RB = 300° + 090° = 390°. Subtract 360° -> 030°M TO the station.',
+        ref: 'TP 12881 • Radio Navigation (ADF)'
+      },
+      {
+        id: 'n7', cat: 'Navigation',
+        q: 'In Southern Domestic Airspace above 3,000 ft AGL, you are cruising VFR on a magnetic track of 265°M. Which altitude is correct?',
+        opts: ['5,500 ft ASL', '6,500 ft ASL', '6,000 ft ASL', '7,500 ft ASL'],
+        ans: 1,
+        exp: 'Magnetic track 180°–359° requires EVEN thousands + 500 ft (4,500, 6,500, 8,500 ft ASL).',
+        ref: 'TC AIM RAC 2.3 • Cruising Altitudes'
+      },
+      {
+        id: 'n8', cat: 'Navigation',
+        q: 'How many satellites are required for GNSS RAIM Fault Detection and Exclusion (FDE) without baro-aiding?',
+        opts: ['4 satellites', '5 satellites', '6 satellites', '8 satellites'],
+        ans: 2,
+        exp: '4 satellites provide 3D position, 5 provide Fault Detection (FD), and 6 provide Fault Detection & Exclusion (FDE).',
+        ref: 'TC AIM COM 3.16 • GNSS / RAIM'
+      },
+      {
+        id: 'a1', cat: 'Air Law',
+        q: 'Under CAR 602.88, what are the minimum Day VFR and Night VFR fuel reserves for an aeroplane in Canada?',
+        opts: ['30 min Day / 45 min Night', '45 min Day / 60 min Night', '30 min Day / 30 min Night', '45 min Day / 45 min Night'],
+        ans: 0,
+        exp: 'CAR 602.88 requires fuel to reach destination plus 30 minutes at normal cruise for Day VFR, and 45 minutes for Night VFR.',
+        ref: 'CAR 602.88 • Fuel Requirements'
+      },
+      {
+        id: 'a2', cat: 'Air Law',
+        q: 'To carry passengers by day in Canada under CAR 401.05, what 6-month recency requirement must you meet?',
+        opts: ['3 takeoffs and 3 landings', '5 takeoffs and 5 landings', '5 hours PIC in the last 6 months', '1 dual flight review'],
+        ans: 1,
+        exp: 'CAR 401.05 requires 5 takeoffs and 5 landings within the preceding 6 months (at night if carrying passengers at night).',
+        ref: 'CAR 401.05 • Flight Crew Recency'
+      },
+      {
+        id: 'a3', cat: 'Air Law',
+        q: 'What are the VFR weather minima in Class E controlled airspace?',
+        opts: ['1 SM vis, clear of cloud', '2 SM vis, 500 ft V / 2,000 ft H from cloud', '3 SM vis, 500 ft V / 1 mile H from cloud', '5 SM vis, 1,000 ft V / 1 mile H from cloud'],
+        ans: 2,
+        exp: 'Controlled airspace (Class C, D, E) VFR minima: 3 SM visibility, 500 ft vertically and 1 mile horizontally from cloud.',
+        ref: 'CAR 602.114 • Controlled Airspace VFR Minima'
+      },
+      {
+        id: 'a4', cat: 'Air Law',
+        q: 'In an unpressurized aeroplane cruising at 11,500 ft ASL for 45 minutes, who requires supplemental oxygen?',
+        opts: ['No one until 12,500 ft ASL', 'Crew only', 'All flight crew + at least 10% of passengers (min 1)', 'All persons on board'],
+        ans: 2,
+        exp: 'Between 10,000 and 13,000 ft ASL for more than 30 minutes, oxygen is required for all crew and at least 10% of passengers (min 1). Above 13,000 ft ASL, everyone needs it immediately.',
+        ref: 'CAR 605.31 • Oxygen Equipment'
+      },
+      {
+        id: 'm1', cat: 'Meteorology',
+        q: 'Surface temperature is 22°C and dew point is 12°C. What is the approximate height of convective cloud bases?',
+        opts: ['2,500 ft AGL', '4,000 ft AGL', '5,000 ft AGL', '1,000 ft AGL'],
+        ans: 1,
+        exp: 'Convective cloud base ≈ ((T - Td) / 2.5) × 1,000 = (10 / 2.5) × 1,000 = 4,000 ft AGL.',
+        ref: 'TP 12881 • Meteorology (Clouds)'
+      },
+      {
+        id: 'm2', cat: 'Meteorology',
+        q: 'On a Canadian GFA Clouds & Weather chart, what does a DASHED green line enclose?',
+        opts: ['Organized BKN/OVC cloud layers', 'Areas of continuous precipitation', 'Areas of intermittent or showery precipitation', 'Areas of moderate mixed icing'],
+        ans: 2,
+        exp: 'Solid green = continuous precipitation; Dashed green = intermittent or showery precipitation; Scalloped border = organized cloud area.',
+        ref: 'NAV CANADA Aviation Weather Services Guide • GFA'
+      },
+      {
+        id: 'm3', cat: 'Meteorology',
+        q: 'Which icing type forms mainly between 0°C and -10°C from large supercooled droplets and flows back before freezing?',
+        opts: ['Rime ice', 'Clear (Glaze) ice', 'Hoar frost', 'Sublimation ice'],
+        ans: 1,
+        exp: 'Clear (Glaze) ice forms from large supercooled droplets (0°C to -10°C, cumuliform clouds or freezing rain), creating heavy, glossy ice that distorts airfoil shape.',
+        ref: 'TC AIM MET • Aircraft Icing'
+      },
+      {
+        id: 'm4', cat: 'Meteorology',
+        q: 'Which fog type commonly affects the BC coast, persists day and night, and requires a wind shift or stronger wind to clear?',
+        opts: ['Radiation fog', 'Advection fog', 'Steam fog', 'Upslope fog'],
+        ans: 1,
+        exp: 'Advection fog forms when warm, moist air moves over a cooler surface (like cold coastal water). Unlike radiation fog, solar heating alone rarely clears it.',
+        ref: 'TP 12881 • Meteorology (Fog)'
+      },
+      {
+        id: 'g1', cat: 'General Knowledge',
+        q: 'As aircraft weight DECREASES during flight, what happens to Maneuvering Speed (Va)?',
+        opts: ['Va increases', 'Va stays constant', 'Va decreases', 'Va only changes with altitude'],
+        ans: 2,
+        exp: 'Va decreases as weight decreases (Va_new = Va_max × √(W_actual / W_max)) because a lighter aeroplane stalls at a lower speed before exceeding limit load factor.',
+        ref: 'TP 12881 • Aerodynamics'
+      },
+      {
+        id: 'g2', cat: 'General Knowledge',
+        q: 'In a level, coordinated 60° banked turn, what is the load factor and how much does stall speed increase?',
+        opts: ['1.5 G; +22%', '2.0 G; +41%', '2.0 G; +100%', '1.41 G; +41%'],
+        ans: 1,
+        exp: 'Load factor = 1 / cos(60°) = 2.0 G. Stall speed increases by √2 ≈ 1.414 (+41%).',
+        ref: 'TP 12881 • Theory of Flight'
+      },
+      {
+        id: 'g3', cat: 'General Knowledge',
+        q: 'If your static port becomes completely blocked in flight and you CLIMB, what does your Airspeed Indicator read?',
+        opts: ['Reads higher than actual airspeed', 'Reads lower than actual airspeed', 'Freezes at the current airspeed', 'Drops to zero'],
+        ans: 1,
+        exp: 'Blocked static port traps higher sea-level static pressure inside the case. Climbing lowers pitot pressure while trapped static stays high -> ASI reads artificially LOW.',
+        ref: 'TP 12881 • Flight Instruments'
+      },
+      {
+        id: 'g4', cat: 'General Knowledge',
+        q: 'During a night go-around in poor visibility, rapid forward acceleration creates a false sensation of:',
+        opts: ['Pitching nose down', 'Pitching nose up (Somatogravic illusion)', 'Banking left', 'Descending rapidly'],
+        ans: 1,
+        exp: 'Rapid acceleration tilts the otolith organs backward, mimicking a steep nose-up attitude (Somatogravic illusion). Trust the attitude indicator so you do not push the nose into terrain.',
+        ref: 'TC AIM AIR 3.1 • Spatial Disorientation'
+      }
+    ];
+
+    // --- DATA: FLASHCARDS ---
+    const FLASHCARDS = [
+      { id: 'f1', cat: 'Navigation', front: 'TVMDC Rule & Sign Convention', back: 'True → Variation → Magnetic → Deviation → Compass. Going True to Compass: East is Least (-), West is Best (+). Reverse signs going Compass to True.', ref: 'TP 12881 Nav' },
+      { id: 'f2', cat: 'Navigation', front: 'Northern Hemisphere Compass Errors (ANDS & UNOS)', back: 'ANDS: Accelerate North, Decelerate South (on E/W headings). UNOS: Undershoot North, Overshoot South (when turning onto N or S).', ref: 'TP 12881 Nav' },
+      { id: 'f3', cat: 'Navigation', front: '1-in-60 Rule (Track Error + Closing Angle)', back: 'TE = (Dist Off / Dist Gone) × 60. CA = (Dist Off / Dist Rem) × 60. Total heading correction to go direct = TE + CA.', ref: 'TP 12881 Nav' },
+      { id: 'f4', cat: 'Navigation', front: 'PNR (Point of No Return) Formula', back: 'PNR Dist = (Safe Endurance × GS_out × GS_home) / (GS_out + GS_home). Wind ALWAYS reduces PNR distance.', ref: 'TP 12881 Nav' },
+      { id: 'f5', cat: 'Navigation', front: 'ETP (Equal Time / Critical Point) Formula', back: 'ETP Dist = (Total Distance × GS_home) / (GS_out + GS_home). Independent of fuel on board.', ref: 'TP 12881 Nav' },
+      { id: 'f6', cat: 'Navigation', front: 'CDI Full-Scale Sensitivity: VOR vs. LOC vs. GPS', back: 'VOR: 10° (2°/dot). Localizer: ~2.5° (~4x more sensitive). GPS: Enroute 5 NM (or 2 NM), Terminal 1 NM, Approach 0.3 NM.', ref: 'TC AIM COM' },
+      { id: 'f7', cat: 'Navigation', front: 'Altimetry Errors: Pressure & Temperature', back: '"High to Low, Look Out Below" and "Hot to Cold, Look Out Below" — True altitude is LOWER than indicated. 1 inHg ≈ 1,000 ft; 1 hPa ≈ 30 ft.', ref: 'TC AIM AIR 1.5' },
+      { id: 'f8', cat: 'Navigation', front: 'VFR Flight Plan / Itinerary Mandate', back: 'Required beyond 25 NM from departure aerodrome. Close within 1 hour of ETA (or specified SAR time) to prevent overdue SAR action.', ref: 'CAR 602.73' },
+      { id: 'f9', cat: 'Air Law', front: 'CAR 401.05 Three Recency Windows', back: '5-Year: Acted as PIC/co-pilot. 24-Month: Recurrent training (e.g., TC Self-Paced Study Program). 6-Month (Passengers): 5 T/O & 5 landings (night pax = 5 at night).', ref: 'CAR 401.05' },
+      { id: 'f10', cat: 'Air Law', front: 'Mandatory Frequency (MF) 5 Radio Calls', back: '1) Before entering (5 min prior if possible), 2) Joining circuit, 3) Downwind (if applicable), 4) Final, 5) Clear of runway.', ref: 'CAR 602.97 / TC AIM' },
+      { id: 'f11', cat: 'Air Law', front: 'Class G Uncontrolled Airspace VFR Minima (Day)', back: '<1,000 ft AGL: 2 SM vis (1 SM heli), clear of cloud. ≥1,000 ft AGL: 1 SM vis, 500 ft V / 2,000 ft H from cloud.', ref: 'CAR 602.115' },
+      { id: 'f12', cat: 'Air Law', front: 'Special VFR (SVFR) Minima (Aeroplane)', back: 'Day: 1 SM vis, clear of cloud, within sight of ground, ATC authorization required. Night: 2-way radio required; generally authorized for landing only.', ref: 'TC AIM RAC 2.7.3' },
+      { id: 'f13', cat: 'Air Law', front: 'Minimum Safe Altitudes (CAR 602.14)', back: 'Built-up areas: 1,000 ft above highest obstacle within 2,000 ft horizontal radius. Non-built-up: 500 ft from any person/vessel/vehicle/structure. Wildlife: 2,000 ft AGL.', ref: 'CAR 602.14' },
+      { id: 'f14', cat: 'Air Law', front: 'Alcohol Rule in Canada (CAR 602.03)', back: '12 hours bottle-to-throttle rule, and not under the influence of alcohol or any drug that impairs ability to act as crew.', ref: 'CAR 602.03' },
+      { id: 'f15', cat: 'Meteorology', front: 'ISA Standard Atmosphere Values', back: '+15°C at sea level, 29.92 inHg (1013.25 hPa), lapse rate 1.98°C (~2°C) per 1,000 ft up to tropopause (36,090 ft, -56.5°C).', ref: 'TP 12881 Met' },
+      { id: 'f16', cat: 'Meteorology', front: 'DALR vs. SALR Lapse Rates', back: 'DALR = 3.0°C / 1,000 ft. SALR ≈ 1.5°C / 1,000 ft. Air is absolutely unstable if Environmental Lapse Rate (ELR) > DALR.', ref: 'TP 12881 Met' },
+      { id: 'f17', cat: 'Meteorology', front: 'Thunderstorm Ingredients & 3 Stages', back: 'Ingredients: Unstable air, Moisture, Lifting action. Stages: Cumulus (updrafts), Mature (updrafts + downdrafts + precip = peak hazard), Dissipating (downdrafts).', ref: 'TC AIM MET' },
+      { id: 'f18', cat: 'Meteorology', front: 'Mountain Wave Visual Clues', back: 'Wind >25 kt perpendicular to ridge + stable air: Cap clouds on ridge, Rotor clouds (extreme turbulence), and ACSL (standing lenticular) clouds.', ref: 'TP 12881 Met' },
+      { id: 'f19', cat: 'Meteorology', front: 'TAF Change Groups: FM, BECMG, TEMPO, PROB', back: 'FM: rapid permanent (<1 hr). BECMG: gradual permanent. TEMPO: temporary <1 hr at a time. PROB30/40: 30–40% probability of temporary hazard.', ref: 'MANAIR / TC AIM' },
+      { id: 'f20', cat: 'General Knowledge', front: 'Forward CG vs. Aft CG Effects', back: 'Forward CG: Higher stall speed, slower cruise, MORE stable, harder flare. Aft CG: Lower stall speed, faster cruise, LESS stable, harder spin recovery.', ref: 'TP 12881 Gen' },
+      { id: 'f21', cat: 'General Knowledge', front: 'Constant-Speed Prop Power Change Order', back: 'Power UP: Mixture → Prop → Throttle. Power DOWN: Throttle → Prop → Mixture. Avoid high MP with low RPM.', ref: 'TP 12881 Gen' },
+      { id: 'f22', cat: 'General Knowledge', front: 'Detonation vs. Pre-Ignition', back: 'Detonation: Explosive combustion AFTER spark (high CHT, low octane, overly lean). Pre-ignition: Ignition BEFORE spark from hot spot (carbon/plug).', ref: 'TP 12881 Gen' },
+      { id: 'f23', cat: 'General Knowledge', front: 'Vx vs. Vy with Altitude', back: 'Vx (best angle) INCREASES slightly with altitude; Vy (best rate) DECREASES with altitude. They meet at the Absolute Ceiling.', ref: 'TP 12881 Gen' },
+      { id: 'f24', cat: 'General Knowledge', front: 'Four Left-Turning Tendencies (CW Prop)', back: 'Torque (rolls left), P-Factor (descending right blade has higher AoA at high pitch), Slipstream (spirals into left tail), Gyroscopic Precession.', ref: 'TP 12881 Gen' }
+    ];
+
+    // --- DATA: CPL SCENARIOS ---
+    const SCENARIOS = [
+      {
+        id: 's1', tag: 'Navigation & Fuel', loc: 'CZBB → CYKA (VFR Cross-Country)',
+        title: 'Unexpected Headwind Near PNR',
+        brief: 'You planned a 180 NM VFR leg with 3.5 hrs safe endurance (after 30-min Day VFR reserve). Forecast was calm winds (100 kt GS). At 90 NM out, strong unforecast headwinds cut your outbound GS to 80 kt (meaning 120 kt GS home). Can you still safely reach destination, or are you past PNR?',
+        choices: [
+          { text: 'Check PNR: (3.5 × 80 × 120) / 200 = 168 NM. You are well before PNR, and 90 NM remaining at 80 kt takes 1.13 hr (total 2.25 hr < 3.5 hr) — continue while monitoring fuel.', ok: true },
+          { text: 'You must turn back immediately because headwinds always put PNR before the halfway point.', ok: false },
+          { text: 'Ignore PNR since ETP is already behind you.', ok: false }
+        ],
+        debrief: 'Great calculation! PNR is 168 NM (compared to 175 NM zero-wind). At 90 NM you have burned ~1.13 hr and need ~1.13 hr more (2.25 hr total), leaving well over your 30-min Day VFR reserve. Always re-compute GS and ETA at every checkpoint.'
+      },
+      {
+        id: 's2', tag: 'Air Law & Weather', loc: 'Coastal BC Control Zone',
+        title: 'Advection Fog Rolling In at Dusk',
+        brief: 'You are returning VFR to a Class D Control Zone 15 minutes before evening civil twilight ends. ATIS reports visibility 2 SM in mist, ceiling 900 ft OVC. You are Day/Night VFR only (no IFR rating). What is your legal and safe play?',
+        choices: [
+          { text: 'Enter the Control Zone normally since 2 SM meets Class G VFR minima.', ok: false },
+          { text: 'Request Special VFR (SVFR) to land if visibility stays ≥1 SM and you can remain clear of cloud in sight of ground — or divert early to a clear VFR alternate before nightfall.', ok: true },
+          { text: 'Climb above the 900 ft overcast layer and fly VFR Over-the-Top without a rating.', ok: false }
+        ],
+        debrief: 'Class D requires 3 SM for normal VFR, so you cannot enter VFR. SVFR (1 SM, clear of cloud, sight of ground) is legal by day (and for landing at night with 2-way radio + ATC clearance), but advection fog deteriorates fast—diverting early to a VFR alternate is often the sharpest commercial ADM call.'
+      },
+      {
+        id: 's3', tag: 'Navigation & Altimetry', loc: 'Interior BC Mountain Pass',
+        title: 'Altimeter Error in Cold Air & Falling Pressure',
+        brief: 'You departed an aerodrome with altimeter 30.12 inHg and +10°C. One hour later, crossing a mountain ridge at 8,500 ft indicated without updating your altimeter, local pressure is 29.62 inHg and OAT is -15°C. What is happening to your terrain clearance?',
+        choices: [
+          { text: 'You are ~500 ft HIGHER than indicated because cold air is denser.', ok: false },
+          { text: 'Both lower pressure (~500 ft) and colder air compound against you — your TRUE altitude is substantially LOWER than 8,500 ft.', ok: true },
+          { text: 'Pressure error and temperature error cancel each other out.', ok: false }
+        ],
+        debrief: '"High to Low, Look Out Below" AND "Hot to Cold, Look Out Below." A 0.50 inHg drop alone puts you ~500 ft lower than indicated, plus cold-temperature altimetry error subtracts hundreds more feet. Update altimeter settings frequently and add cold-weather altitude buffers over terrain.'
+      },
+      {
+        id: 's4', tag: 'Systems & Emergencies', loc: 'Enroute Cruise (6,500 ft ASL)',
+        title: 'Suspected Static Port Icing / Blockage',
+        brief: 'After passing through a brief shower near freezing level, you initiate a climb to 7,500 ft. Your altimeter stays frozen at 6,500 ft, VSI reads 0, and your airspeed indicator drops steadily despite normal climb pitch and power. What is your diagnosis and action?',
+        choices: [
+          { text: 'Pitot tube is blocked; turn on Pitot Heat and pitch down immediately.', ok: false },
+          { text: 'Static port is blocked; maintain known pitch/power, open the Alternate Static Source, and expect slightly higher ASI and altimeter readings.', ok: true },
+          { text: 'Engine is losing power due to carb ice; descend immediately.', ok: false }
+        ],
+        debrief: 'Frozen altimeter + VSI at 0 + ASI reading artificially LOW in a climb is the textbook blocked static port signature. Opening the alternate static source draws slightly lower cabin pressure, restoring instrument trends (with minor high-indication bias).'
+      },
+      {
+        id: 's5', tag: 'Air Law & Comms', loc: 'Uncontrolled Aerodrome (MF Area)',
+        title: 'Inbound to a Busy Mandatory Frequency Field',
+        brief: 'You are 12 NM out (about 6 minutes) inbound to an uncontrolled aerodrome with an MF (5 NM radius). What is the proper sequence of mandatory radio calls under CAR 602.97 / TC AIM?',
+        choices: [
+          { text: 'Call once on downwind and once on final.', ok: false },
+          { text: 'Call ≥5 min before entering MF with position/altitude/intentions, then joining circuit, downwind (if applicable), final, and clear of runway.', ok: true },
+          { text: 'Only call if you hear other traffic on frequency.', ok: false }
+        ],
+        debrief: 'All 5 MF calls are mandatory regardless of whether you hear traffic: (1) ≥5 min prior to entering, (2) joining circuit, (3) downwind, (4) final, and (5) clear of the runway.'
+      },
+      {
+        id: 's6', tag: 'Performance & W&B', loc: 'High-Elevation Summer Strip (3,500 ft PA, 30°C)',
+        title: 'High Density Altitude & Aft-CG Check',
+        brief: 'You are loading passengers and bags for a charter out of a 3,500 ft PA runway at 30°C OAT. ISA at 3,500 ft is +8°C, so Density Altitude is over 6,100 ft. Your cargo puts CG right at the aft limit. What combined risk do you face?',
+        choices: [
+          { text: 'Shorter takeoff roll and higher longitudinal stability.', ok: false },
+          { text: 'Significantly longer takeoff roll, weak climb rate, plus reduced longitudinal stability and much harder stall/spin recovery.', ok: true },
+          { text: 'No issue as long as gross weight is 10 lb under MTOW.', ok: false }
+        ],
+        debrief: 'High DA (~6,100 ft) dramatically increases takeoff distance and reduces climb gradient. Combining that with an aft-limit CG reduces longitudinal stability and makes pitch control/stall recovery unforgiving—re-balance weight forward or reduce payload/wait for cooler temps.'
+      }
+    ];
+
+    // --- STATE ---
+    const STORAGE_KEY = 'cpl_currency_trainer_v1';
+    let state = {
+      tab: 'drill',
+      drillCat: 'Navigation',
+      drillIdx: 0,
+      drillAnswered: false,
+      streak: 0,
+      quizStats: {
+        'Navigation': { right: 0, total: 0 },
+        'Air Law': { right: 0, total: 0 },
+        'Meteorology': { right: 0, total: 0 },
+        'General Knowledge': { right: 0, total: 0 }
+      },
+      cardCat: 'Navigation',
+      cardIdx: 0,
+      cardFlipped: false,
+      cardRatings: {}, // id -> 'again' | 'good' | 'mastered'
+      scenIdx: 0,
+      scenAnswered: false
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        state.streak = parsed.streak || 0;
+        state.quizStats = parsed.quizStats || state.quizStats;
+        state.cardRatings = parsed.cardRatings || {};
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          streak: state.streak,
+          quizStats: state.quizStats,
+          cardRatings: state.cardRatings
+        }));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    // --- RENDER HEADER & READINESS ---
+    function renderHeader() {
+      document.getElementById('header-streak').textContent = state.streak;
+      const masteredCount = Object.values(state.cardRatings).filter(r => r === 'mastered').length;
+      document.getElementById('header-mastered').textContent = `${masteredCount}/${FLASHCARDS.length}`;
+
+      const grid = document.getElementById('readiness-grid');
+      const cats = [
+        { key: 'Navigation', short: 'Nav (Priority)', color: 'sky' },
+        { key: 'Air Law', short: 'Air Law', color: 'indigo' },
+        { key: 'Meteorology', short: 'Met', color: 'emerald' },
+        { key: 'General Knowledge', short: 'Gen Know', color: 'amber' }
+      ];
+      grid.innerHTML = cats.map(c => {
+        const st = state.quizStats[c.key] || { right: 0, total: 0 };
+        const pct = st.total > 0 ? Math.round((st.right / st.total) * 100) : null;
+        const barW = pct !== null ? pct : 0;
+        const barColor = c.color === 'sky' ? 'bg-sky-400' : c.color === 'indigo' ? 'bg-indigo-400' : c.color === 'emerald' ? 'bg-emerald-400' : 'bg-amber-400';
+        return `
+          <div class="rounded-xl bg-slate-900/70 border border-slate-800/90 p-2.5">
+            <div class="flex items-center justify-between text-[11px] mb-1.5">
+              <span class="font-semibold text-slate-300 truncate">${c.short}</span>
+              <span class="font-mono-num text-slate-400">${pct !== null ? pct + '%' : '—'}</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full ${barColor} transition-all duration-300" style="width:${barW}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- TABS ---
+    function switchTab(tabName) {
+      state.tab = tabName;
+      ['drill', 'cards', 'scenarios', 'e6b'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = `nav-btn px-4 py-2.5 text-xs font-semibold flex items-center gap-2 border-b-2 transition-colors ${active ? 'border-sky-400 text-sky-400' : 'border-transparent text-slate-400 hover:text-slate-200'}`;
+      });
+      document.querySelectorAll('.nav-btn-mob').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = `nav-btn-mob flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold gap-1 transition-colors ${active ? 'text-sky-400 bg-sky-500/10' : 'text-slate-400'}`;
+      });
+    }
+
+    // --- VIEW 1: DRILL ---
+    function getFilteredQuiz() {
+      return state.drillCat === 'All' ? QUIZ_BANK : QUIZ_BANK.filter(q => q.cat === state.drillCat);
+    }
+
+    function renderDrill() {
+      const list = getFilteredQuiz();
+      if (state.drillIdx >= list.length) state.drillIdx = 0;
+      const item = list[state.drillIdx];
+      state.drillAnswered = false;
+
+      document.querySelectorAll('.drill-filter').forEach(btn => {
+        const active = btn.dataset.cat === state.drillCat;
+        btn.className = `drill-filter px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${active ? 'bg-sky-500 text-slate-950' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'}`;
+      });
+
+      document.getElementById('drill-badge').textContent = item.cat;
+      document.getElementById('drill-counter').textContent = `Q ${state.drillIdx + 1} / ${list.length}`;
+      document.getElementById('drill-question').textContent = item.q;
+      document.getElementById('drill-feedback').classList.add('hidden');
+
+      const optsEl = document.getElementById('drill-options');
+      const letters = ['A', 'B', 'C', 'D'];
+      optsEl.innerHTML = item.opts.map((opt, idx) => `
+        <button data-idx="${idx}" class="drill-opt w-full text-left p-3.5 rounded-xl bg-slate-900/75 hover:bg-slate-800 border border-slate-700/80 text-sm text-slate-100 flex items-start gap-3 transition-all">
+          <span class="w-6 h-6 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center font-mono-num text-xs font-bold text-slate-300 shrink-0">${letters[idx]}</span>
+          <span class="leading-snug">${opt}</span>
+        </button>
+      `).join('');
+
+      optsEl.querySelectorAll('.drill-opt').forEach(btn => {
+        btn.addEventListener('click', () => handleDrillAnswer(Number(btn.dataset.idx), item));
+      });
+    }
+
+    function handleDrillAnswer(chosenIdx, item) {
+      if (state.drillAnswered) return;
+      state.drillAnswered = true;
+      const isRight = chosenIdx === item.ans;
+
+      state.quizStats[item.cat].total += 1;
+      if (isRight) {
+        state.quizStats[item.cat].right += 1;
+        state.streak += 1;
+      } else {
+        state.streak = 0;
+      }
+      saveState();
+      renderHeader();
+
+      document.querySelectorAll('.drill-opt').forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === item.ans) {
+          btn.className = 'drill-opt w-full text-left p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-sm text-emerald-100 flex items-start gap-3';
+        } else if (idx === chosenIdx && !isRight) {
+          btn.className = 'drill-opt w-full text-left p-3.5 rounded-xl bg-rose-500/15 border border-rose-400/60 text-sm text-rose-100 flex items-start gap-3';
+        } else {
+          btn.className = 'drill-opt w-full text-left p-3.5 rounded-xl bg-slate-900/40 border border-slate-800 text-sm text-slate-500 flex items-start gap-3';
+        }
+      });
+
+      const fb = document.getElementById('drill-feedback');
+      fb.classList.remove('hidden');
+      fb.className = `rounded-xl p-4 text-sm leading-relaxed border ${isRight ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-rose-500/10 border-rose-500/30'}`;
+      const fbTitle = document.getElementById('drill-feedback-title');
+      fbTitle.className = `flex items-center gap-2 font-bold mb-1 ${isRight ? 'text-emerald-300' : 'text-rose-300'}`;
+      fbTitle.textContent = isRight ? '✓ Correct — Sharp Call' : '✗ Review This Rule';
+      document.getElementById('drill-feedback-text').textContent = item.exp;
+      document.getElementById('drill-feedback-ref').textContent = item.ref;
+    }
+
+    // --- VIEW 2: FLASHCARDS ---
+    function getFilteredCards() {
+      return state.cardCat === 'All' ? FLASHCARDS : FLASHCARDS.filter(c => c.cat === state.cardCat);
+    }
+
+    function renderCard() {
+      const list = getFilteredCards();
+      if (state.cardIdx >= list.length) state.cardIdx = 0;
+      const card = list[state.cardIdx];
+      state.cardFlipped = false;
+      document.getElementById('flashcard-inner').classList.remove('is-flipped');
+
+      document.querySelectorAll('.card-filter').forEach(btn => {
+        const active = btn.dataset.cat === state.cardCat;
+        btn.className = `card-filter px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${active ? 'bg-sky-500 text-slate-950' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'}`;
+      });
+
+      document.getElementById('card-counter').textContent = `${state.cardIdx + 1} / ${list.length}`;
+      document.getElementById('card-cat-badge').textContent = card.cat;
+      document.getElementById('card-front-text').textContent = card.front;
+      document.getElementById('card-back-text').textContent = card.back;
+      document.getElementById('card-ref-badge').textContent = card.ref;
+
+      const status = state.cardRatings[card.id];
+      const pill = document.getElementById('card-status-pill');
+      if (status === 'mastered') { pill.textContent = 'Locked In'; pill.className = 'text-[11px] font-bold text-emerald-400'; }
+      else if (status === 'good') { pill.textContent = 'Good'; pill.className = 'text-[11px] font-bold text-amber-400'; }
+      else if (status === 'again') { pill.textContent = 'Review Soon'; pill.className = 'text-[11px] font-bold text-rose-400'; }
+      else { pill.textContent = 'Unseen'; pill.className = 'text-[11px] font-medium text-slate-400'; }
+    }
+
+    // --- VIEW 3: SCENARIOS ---
+    function renderScenario() {
+      const s = SCENARIOS[state.scenIdx];
+      state.scenAnswered = false;
+      document.getElementById('scenario-counter').textContent = `${state.scenIdx + 1} / ${SCENARIOS.length}`;
+      document.getElementById('scenario-tag').textContent = s.tag;
+      document.getElementById('scenario-loc').textContent = s.loc;
+      document.getElementById('scenario-title').textContent = s.title;
+      document.getElementById('scenario-brief').textContent = s.brief;
+      document.getElementById('scenario-debrief').classList.add('hidden');
+
+      const choicesEl = document.getElementById('scenario-choices');
+      choicesEl.innerHTML = s.choices.map((c, idx) => `
+        <button data-idx="${idx}" class="scen-choice w-full text-left p-3.5 rounded-xl bg-slate-900/75 hover:bg-slate-800 border border-slate-700/80 text-sm text-slate-100 leading-snug transition-all">
+          ${c.text}
+        </button>
+      `).join('');
+
+      choicesEl.querySelectorAll('.scen-choice').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.scenAnswered) return;
+          state.scenAnswered = true;
+          const idx = Number(btn.dataset.idx);
+          const ok = s.choices[idx].ok;
+          choicesEl.querySelectorAll('.scen-choice').forEach((b, i) => {
+            b.disabled = true;
+            if (s.choices[i].ok) b.className = 'scen-choice w-full text-left p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-sm text-emerald-100 leading-snug';
+            else if (i === idx && !ok) b.className = 'scen-choice w-full text-left p-3.5 rounded-xl bg-rose-500/15 border border-rose-400/60 text-sm text-rose-100 leading-snug';
+            else b.className = 'scen-choice w-full text-left p-3.5 rounded-xl bg-slate-900/40 border border-slate-800 text-sm text-slate-500 leading-snug';
+          });
+          const db = document.getElementById('scenario-debrief');
+          db.classList.remove('hidden');
+          db.className = `rounded-xl p-4 border text-sm leading-relaxed ${ok ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-amber-500/10 border-amber-500/30'}`;
+          document.getElementById('scenario-debrief-title').className = `font-bold mb-1 ${ok ? 'text-emerald-300' : 'text-amber-300'}`;
+          document.getElementById('scenario-debrief-title').textContent = ok ? '✓ Solid Commercial ADM' : 'Debrief & Takeaway';
+          document.getElementById('scenario-debrief-text').textContent = s.debrief;
+        });
+      });
+    }
+
+    // --- VIEW 4: E6B CALCULATORS ---
+    function updateCalculators() {
+      // 1-in-60
+      const off = parseFloat(document.getElementById('inp-off').value) || 0;
+      const gone = parseFloat(document.getElementById('inp-gone').value) || 0;
+      const rem = parseFloat(document.getElementById('inp-rem').value) || 0;
+      const te = gone > 0 ? (off / gone) * 60 : 0;
+      const ca = rem > 0 ? (off / rem) * 60 : 0;
+      document.getElementById('out-te').textContent = `${te.toFixed(1)}°`;
+      document.getElementById('out-ca').textContent = `${ca.toFixed(1)}°`;
+      document.getElementById('out-tot').textContent = `${(te + ca).toFixed(1)}°`;
+
+      // PNR & ETP
+      const dist = parseFloat(document.getElementById('inp-dist').value) || 0;
+      const endur = parseFloat(document.getElementById('inp-endur').value) || 0;
+      const gsOut = parseFloat(document.getElementById('inp-gsout').value) || 0;
+      const gsHome = parseFloat(document.getElementById('inp-gshome').value) || 0;
+      const sumGs = gsOut + gsHome;
+      if (sumGs > 0 && gsOut > 0) {
+        const pnrD = (endur * gsOut * gsHome) / sumGs;
+        const pnrT = pnrD / gsOut;
+        const etpD = (dist * gsHome) / sumGs;
+        const etpT = etpD / gsOut;
+        document.getElementById('out-pnr').textContent = `${pnrD.toFixed(1)} NM • ${pnrT.toFixed(2)} hr`;
+        document.getElementById('out-etp').textContent = `${etpD.toFixed(1)} NM • ${etpT.toFixed(2)} hr`;
+      } else {
+        document.getElementById('out-pnr').textContent = '—';
+        document.getElementById('out-etp').textContent = '—';
+      }
+
+      // Density Alt & Cloud Base
+      const pa = parseFloat(document.getElementById('inp-pa').value) || 0;
+      const oat = parseFloat(document.getElementById('inp-oat').value) || 0;
+      const dp = parseFloat(document.getElementById('inp-dp').value) || 0;
+      const isa = 15 - (2 * (pa / 1000));
+      const da = Math.round(pa + 120 * (oat - isa));
+      const cb = Math.max(0, Math.round(((oat - dp) / 2.5) * 1000));
+      document.getElementById('out-isa').textContent = `${isa >= 0 ? '+' : ''}${isa.toFixed(1)}°C`;
+      document.getElementById('out-da').textContent = `${da.toLocaleString()} ft`;
+      document.getElementById('out-cb').textContent = `${cb.toLocaleString()} ft AGL`;
+
+      // TVMDC
+      const th = parseFloat(document.getElementById('inp-th').value) || 0;
+      const vari = parseFloat(document.getElementById('inp-var').value) || 0;
+      const dev = parseFloat(document.getElementById('inp-dev').value) || 0;
+      const norm = deg => {
+        let d = Math.round(deg) % 360;
+        if (d <= 0) d += 360;
+        return String(d).padStart(3, '0');
+      };
+      const mh = th + vari;
+      const ch = mh + dev;
+      document.getElementById('out-mh').textContent = `${norm(mh)}°M`;
+      document.getElementById('out-ch').textContent = `${norm(ch)}°C`;
+    }
+
+    // --- EVENT LISTENERS ---
+    document.querySelectorAll('.nav-btn, .nav-btn-mob').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('.drill-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.drillCat = btn.dataset.cat;
+        state.drillIdx = 0;
+        renderDrill();
+      });
+    });
+
+    document.getElementById('btn-drill-next').addEventListener('click', () => {
+      const list = getFilteredQuiz();
+      state.drillIdx = (state.drillIdx + 1) % list.length;
+      renderDrill();
+    });
+
+    document.getElementById('btn-drill-shuffle').addEventListener('click', () => {
+      for (let i = QUIZ_BANK.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [QUIZ_BANK[i], QUIZ_BANK[j]] = [QUIZ_BANK[j], QUIZ_BANK[i]];
+      }
+      state.drillIdx = 0;
+      renderDrill();
+      showToast('Questions shuffled');
+    });
+
+    document.querySelectorAll('.card-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.cardCat = btn.dataset.cat;
+        state.cardIdx = 0;
+        renderCard();
+      });
+    });
+
+    document.getElementById('flashcard-inner').addEventListener('click', () => {
+      state.cardFlipped = !state.cardFlipped;
+      document.getElementById('flashcard-inner').classList.toggle('is-flipped', state.cardFlipped);
+    });
+
+    document.querySelectorAll('.rate-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const list = getFilteredCards();
+        const card = list[state.cardIdx];
+        state.cardRatings[card.id] = btn.dataset.rate;
+        saveState();
+        renderHeader();
+        state.cardIdx = (state.cardIdx + 1) % list.length;
+        renderCard();
+      });
+    });
+
+    document.getElementById('btn-scen-prev').addEventListener('click', () => {
+      state.scenIdx = (state.scenIdx - 1 + SCENARIOS.length) % SCENARIOS.length;
+      renderScenario();
+    });
+
+    document.getElementById('btn-scen-next').addEventListener('click', () => {
+      state.scenIdx = (state.scenIdx + 1) % SCENARIOS.length;
+      renderScenario();
+    });
+
+    ['inp-off','inp-gone','inp-rem','inp-dist','inp-endur','inp-gsout','inp-gshome','inp-pa','inp-oat','inp-dp','inp-th','inp-var','inp-dev'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateCalculators);
+    });
+
+    document.getElementById('btn-reset-progress').addEventListener('click', () => {
+      state.streak = 0;
+      state.quizStats = {
+        'Navigation': { right: 0, total: 0 },
+        'Air Law': { right: 0, total: 0 },
+        'Meteorology': { right: 0, total: 0 },
+        'General Knowledge': { right: 0, total: 0 }
+      };
+      state.cardRatings = {};
+      saveState();
+      renderHeader();
+      renderCard();
+      showToast('Progress reset');
+    });
+
+    // --- INIT ---
+    if (window.lucide) lucide.createIcons();
+    renderHeader();
+    switchTab('drill');
+    renderDrill();
+    renderCard();
+    renderScenario();
+    updateCalculators();
+  </script>
+</body>
+</html>
